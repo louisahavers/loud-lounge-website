@@ -1,0 +1,94 @@
+{
+ "updated": "2026-12-24T19:30+07:00",
+ "source": "FlowAccount test snapshot",
+ "items": {
+  "Fruit Stand": {
+   "q": 23.5,
+   "u": "g"
+  },
+  "Papaya Frosting": {
+   "q": 8.74,
+   "u": "g"
+  },
+  "Animal Tsunami": {
+   "q": 37,
+   "u": "g"
+  },
+  "Big Z": {
+   "q": 21,
+   "u": "g"
+  },
+  "Cherry Milk": {
+   "q": 29.5,
+   "u": "g"
+  },
+  "Rollinia": {
+   "q": 30.1,
+   "u": "g"
+  },
+  "Riptip Clear": {
+   "q": 3,
+   "u": "pcs"
+  },
+  "Riptip Clear XXL": {
+   "q": 1,
+   "u": "pcs"
+  },
+  "Riptip Double Dose": {
+   "q": 3,
+   "u": "pcs"
+  },
+  "Riptip Greens Keeper": {
+   "q": 1,
+   "u": "pcs"
+  },
+  "Riptip Honeysuckle": {
+   "q": 3,
+   "u": "pcs"
+  },
+  "Riptip Portland Grey": {
+   "q": 2,
+   "u": "pcs"
+  },
+  "Riptip Rasta Gold": {
+   "q": 1,
+   "u": "pcs"
+  },
+  "Jay Case": {
+   "q": 5,
+   "u": "pcs"
+  },
+  "Pueblo Organic": {
+   "q": 17,
+   "u": "pcs"
+  },
+  "Pueblo Blue": {
+   "q": 15,
+   "u": "pcs"
+  },
+  "Killa Cold Mint": {
+   "q": 5,
+   "u": "pcs"
+  },
+  "ZYN Slim Spearmint": {
+   "q": 4,
+   "u": "pcs"
+  },
+  "VELO Icy Cherry": {
+   "q": 5,
+   "u": "pcs"
+  },
+  "VELO Lime Flame": {
+   "q": 0,
+   "u": "pcs"
+  },
+  "VELO Tropical Mango": {
+   "q": 8,
+   "u": "pcs"
+  },
+  "VELO Mango Flame": {
+   "q": 7,
+   "u": "pcs"
+  }
+ }
+}

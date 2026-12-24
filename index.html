@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Loud Lounge Samui</title>
+<meta name="claude:search" content="Multi-page website for a cannabis lounge and herbal dispensary on Koh Samui, with a cafe drinks menu, strain list, prescription info, local glass shop, gallery and visit details. Cream and black poster style with a script logo, a gorilla mascot inside a green ring, and an English and Thai language switch behind a 20+ age check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,700;0,800;0,900;1,800;1,900&family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+html,body{overflow-x:clip}
+:root,:root[data-theme]{color-scheme:light;
+--bg:#fff8e7;--ink:#000;--soft:#efe3c4;--line:#000;--green:#00873e;--green2:#00873e;--red:#e8243c;--bar:#000;--barink:#fff8e7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+:lang(th) body,html[lang=th] body{font-family:"Noto Sans Thai","Inter Tight",system-ui,sans-serif;line-height:1.7}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;font-weight:900}
+h1{font-size:clamp(36px,5.4vw,64px)}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:21px;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:2.5px solid var(--line);background:var(--ink);color:var(--bg);font-weight:800;font-size:16px;text-decoration:none;border-radius:999px;cursor:pointer;font-family:inherit}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--green2);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2.5px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);max-width:none}
+header .logo img{height:84px;width:auto}
+@media(max-width:600px){header .logo img{height:62px}}
+@media(max-width:420px){header .logo{flex:none}header .logo img{height:44px}header .wrap{gap:8px;padding-left:12px;padding-right:12px}}
+@media(max-width:340px){header .logo img{height:30px!important}.lang button{padding:0 4px!important;font-size:11.5px}#menuBtn{padding:0 7px!important}}
+@media(max-width:375px){header .logo img{height:36px}.lang button{padding:0 6px}#menuBtn{padding:0 10px}}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{font-weight:700;text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.lang{display:flex;border:2.5px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:transparent;color:var(--ink);font-weight:800;font-size:14px;font-family:inherit;min-height:40px;padding:0 12px;cursor:pointer}
+@media(max-width:600px){.lang button{padding:0 7px;font-size:12.5px}#menuBtn{padding:0 11px}}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#menuBtn{display:none;margin-left:auto;min-height:44px;padding:0 16px;white-space:nowrap;flex:none;border:2.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-weight:800;font-size:15px;font-family:inherit}
+@media(max-width:900px){
+ #menuBtn{display:block}
+ nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:2.5px solid var(--line);flex-direction:column;padding:8px max(5vw,16px) 16px;margin:0}
+ nav.open{display:flex}
+ nav a{font-size:20px;padding:12px 4px}
+ nav a[aria-current=page]{background:none;color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+ header .lang{order:2}
+}
+
+/* views */
+main>section[data-view]{display:none}
+main>section[data-view].on{display:block}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto}
+.hero .mark{width:min(100%,340px)}
+.herob{padding-block:clamp(24px,3vw,44px)}
+.hero h1{white-space:pre-line;margin:18px 0 14px;font-size:clamp(34px,4.4vw,54px)}
+.hero p{font-size:18px}
+.ring{position:relative;aspect-ratio:1;width:100%;max-width:min(420px,62vh);justify-self:center}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring img{position:absolute;inset:4% -2% 0 4%;width:98%;height:auto;object-fit:contain;filter:drop-shadow(10px 14px 0 rgba(0,0,0,.18))}
+.heroart{position:relative;width:100%;max-width:440px;justify-self:center;padding:0 60px 60px 0}
+.slides{position:relative;width:100%;aspect-ratio:4/5;max-height:62vh;border:2.5px solid #000;border-radius:18px;box-shadow:10px 10px 0 #000;overflow:hidden;background:#000}
+.slides>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.slides>.on{opacity:1}
+.kslides{max-height:560px;border-color:#000}
+.kwrap{position:relative}
+.kbadge{position:absolute;left:16px;top:16px;display:grid;background:#fff8e7;color:#000;border:2.5px solid #000;border-radius:14px;padding:10px 14px;text-decoration:none;box-shadow:5px 5px 0 #000;line-height:1.1}
+.kbadge span{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.kbadge b{font-size:34px;font-weight:900;letter-spacing:-.02em}
+.kbadge small{font-weight:700;font-size:12px}
+.kbadge:hover{background:#fff}
+.kdots{max-width:none}.sdots.kdots button{border-color:#fff}.sdots.kdots button[aria-current=true]{background:#fff}
+@media(max-width:760px){.seaw>div:has(.kslides){order:-1}}
+.sdots{display:flex;gap:5px;margin-top:18px;flex-wrap:wrap;max-width:74%}
+.sdots button{width:9px;height:9px;padding:0;border-radius:50%;border:2px solid #000;background:transparent;cursor:pointer}
+.sdots button[aria-current=true]{background:#000}
+@media(prefers-reduced-motion:reduce){.slides>*{transition:none}}
+.heroart .gor{position:absolute;right:-24px;bottom:-14px;width:58%;filter:drop-shadow(8px 10px 0 rgba(0,0,0,.18))}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.ring{max-width:240px;order:-1}.heroart{max-width:320px;order:-1;padding:0 44px 44px 0}.heroart .gor{right:-10px}.hero .mark{width:min(100%,240px)}}
+
+.ticker{background:var(--bar);color:var(--barink);border-block:2.5px solid var(--bar)}
+.ticker .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;font-weight:900;font-style:italic;font-size:clamp(16px,1.55vw,21px);letter-spacing:-.01em}
+.ticker span{display:flex;align-items:center;gap:12px}
+.ticker span::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--green);flex:none}
+
+/* boxes like the menu boards */
+.board{border:2.5px solid var(--line);background:var(--bg)}
+.board>h3,.board>.hd{background:var(--bar);color:var(--barink);font-style:italic;font-weight:900;font-size:clamp(22px,2.6vw,32px);text-align:center;padding:14px 16px;letter-spacing:-.03em;text-transform:uppercase}
+.board .bd{padding:18px clamp(16px,2.4vw,28px) 22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:start}
+
+.feat .board .bd p{font-size:17px}
+.feat .board a{font-weight:800}
+
+.notice{background:var(--green);color:#fff}
+.notice .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center}
+.notice h2{font-size:clamp(28px,3.6vw,46px);text-transform:uppercase}
+.notice p{font-size:18px;margin:14px 0 0}
+.badge20{width:clamp(110px,14vw,170px);aspect-ratio:1}
+@media(max-width:640px){.notice .wrap{grid-template-columns:1fr}}
+
+/* menu */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+.tabs button{min-height:46px;padding:0 20px;border-radius:999px;border:2.5px solid var(--line);background:transparent;color:var(--ink);font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0;font-weight:800;font-size:clamp(18px,1.8vw,22px);letter-spacing:-.01em;text-transform:uppercase}
+.items li small{display:block;font-size:14px;font-weight:600;text-transform:none;letter-spacing:0;opacity:.8;margin-top:2px}
+.items li .pr{white-space:nowrap;font-variant-numeric:tabular-nums}
+.items li .k{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;display:block;opacity:.75}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 4.2em 4.2em;gap:8px;align-items:baseline}
+.cols .pr{text-align:right}
+.items.hc li{display:grid;grid-template-columns:minmax(0,1fr) 5.4em 5.4em;gap:8px;align-items:center}
+.items.hc li .pr{text-align:right}
+.hcHead{display:grid;grid-template-columns:minmax(0,1fr) 5.4em 5.4em;gap:8px;font-weight:800;font-size:14px;text-align:right}
+.note{font-weight:700;font-size:15px;margin:10px 0 0;text-align:center;max-width:none}
+.sold{background:var(--red);color:#fff;border:2.5px solid #fff;outline:2.5px solid var(--red);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;white-space:nowrap;transform:rotate(-4deg);display:inline-block}
+.stk{display:inline-block;border:2px solid currentColor;border-radius:999px;padding:0 8px;font-size:12px;font-weight:800;letter-spacing:0;text-transform:none;white-space:nowrap;vertical-align:middle}
+.stk.ok{color:var(--green)}.stk.low{color:#b45309}
+.strain .stk{margin-top:5px}
+.stkNote{font-size:14px;font-weight:700;margin:-6px 0 18px;opacity:.8}
+.add{font:inherit;font-size:.86em;color:inherit;background:#fff;border:2px solid #000;border-radius:999px;padding:1px 8px;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:3px;justify-self:end}
+.add::after{content:"+";display:inline-grid;place-items:center;width:1.05em;height:1.05em;border-radius:50%;background:var(--green);color:#fff;font-size:.8em;line-height:1}
+.add:hover,.add:focus-visible{background:var(--green);color:#fff}.add:hover::after{background:#fff;color:var(--green)}
+.add:disabled{opacity:.35;cursor:not-allowed;background:none}.add:disabled::after{display:none}
+.add.ping{animation:ping .5s}@keyframes ping{50%{transform:scale(1.15)}}
+.deal .add{font-size:clamp(18px,2vw,26px);background:var(--bg);color:#000}
+.bbar[hidden]{display:none}
+.bbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:31;display:flex;align-items:center;gap:12px;background:var(--green);color:#fff;border:2.5px solid #000;border-radius:999px;padding:12px 22px;font:inherit;font-weight:900;font-size:17px;box-shadow:5px 5px 0 #000;cursor:pointer;white-space:nowrap}
+.bbar b{background:#fff;color:var(--green);border-radius:999px;min-width:26px;padding:0 7px;display:inline-grid;place-items:center}
+.bdlg{border:2.5px solid #000;border-radius:18px;box-shadow:10px 10px 0 #000;padding:0;width:min(520px,94vw);max-height:90vh;background:var(--bg);color:#000}
+.bdlg .dnote{background:var(--soft);border-left:5px solid var(--green);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600;margin:0}
+.bdlg .dwrap[hidden],.bdlg .dnote[hidden]{display:none}
+.bdlg::backdrop{background:rgba(0,0,0,.55)}
+.bdlg .hd{display:flex;justify-content:space-between;align-items:center;background:#000;color:var(--bg);padding:14px 20px}
+.bdlg .hd h2{font-size:24px;margin:0;font-style:italic}
+.bdlg .hd button{background:none;border:0;color:inherit;font-size:28px;cursor:pointer;line-height:1}
+.bdlg .bb{padding:16px 20px 20px;display:grid;gap:12px}
+.bl{list-style:none;margin:0;padding:0}
+.bl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:2px solid var(--soft);font-weight:800}
+.bl small{display:block;font-weight:600;opacity:.75;font-size:13px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:50%;border:2px solid #000;background:#fff;font:inherit;font-weight:900;cursor:pointer}
+.btot{display:flex;justify-content:space-between;font-weight:900;font-size:22px}
+.bdlg label{display:grid;gap:4px;font-weight:800;font-size:14px}
+.bdlg input,.bdlg select,.bdlg textarea{font:inherit;font-weight:600;border:2px solid #000;border-radius:10px;padding:9px 11px;background:#fff}
+.bdlg .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bdlg .btn{justify-content:center}
+.bdlg .fine{font-size:13px;font-weight:600;opacity:.8;margin:0}
+.bdlg .clr{background:none;border:0;text-decoration:underline;font:inherit;font-size:14px;font-weight:700;cursor:pointer;justify-self:start;padding:0}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#000;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;z-index:40}
+@media(max-width:600px){.bbar{left:16px;right:88px;transform:none;justify-content:center;font-size:16px;padding:12px 14px}}
+.chip{display:inline-block;border:2px solid currentColor;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:800;text-transform:none;letter-spacing:0;white-space:nowrap}
+.strain{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:11px 0;border-bottom:2px solid var(--soft)}
+.strain:last-child{border-bottom:0}
+.strain b{font-size:clamp(19px,1.9vw,24px);font-weight:900;letter-spacing:-.02em;text-transform:uppercase;line-height:1.1;display:block}
+.strain small{display:block;font-weight:600;font-size:14px;opacity:.8}
+.strain .meta{font-size:13px;font-weight:800;opacity:.8;text-transform:uppercase}
+.instore{display:flex;gap:16px;align-items:center;border:2.5px dashed var(--line);padding:16px 20px;margin-bottom:24px;font-weight:700}
+.instore p{margin:0}
+
+/* steps */
+.rxgo{margin-top:20px}
+.pf{border:2.5px solid var(--line);background:#fff;margin-top:36px;scroll-margin-top:110px}
+.pf>h3{background:#000;color:var(--bg);margin:0;padding:16px 22px;font-size:clamp(22px,2.6vw,30px);font-style:italic;text-transform:uppercase}
+.pfb{padding:22px clamp(16px,3vw,32px) 26px}
+.pfb>p{margin:0 0 18px;font-weight:600}
+.pst{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;counter-reset:p}
+.pst li{counter-increment:p;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-weight:800;font-size:14px;opacity:.5}
+.pst li::before{content:counter(p);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2.5px solid #000;background:var(--bg);font-weight:900}
+.pst li.on{opacity:1}.pst li.on::before{background:var(--green);border-color:var(--green);color:#fff}
+.pst li.done{opacity:1}.pst li.done::before{content:"✓";background:#000;color:#fff}
+.pfs{display:grid;gap:16px;max-width:640px}
+.pfs[hidden]{display:none}
+.pf label,.pf fieldset{display:grid;gap:6px;font-weight:800}
+.pf fieldset{border:0;padding:0;margin:0}
+.pf legend{font-weight:800;margin-bottom:6px;padding:0}
+.pf .opt{font-weight:600;opacity:.65}
+.pf .req{color:var(--red)}
+.pf input:not([type=checkbox]):not([type=radio]),.pf textarea{font:inherit;font-weight:600;border:2px solid #000;border-radius:12px;padding:12px 14px;background:var(--bg);width:100%;box-sizing:border-box}
+.pf .ck{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.pf .ck input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--green)}
+.pf .rad{display:flex;gap:18px;flex-wrap:wrap}
+.pf .tip{background:var(--soft);border-left:5px solid var(--green);font-weight:600;padding:10px 14px;border-radius:10px;margin:4px 0 0}
+.pf .warn{background:var(--red);color:#fff;font-weight:800;padding:12px 16px;border-radius:12px;margin:0}
+.pf .err{color:var(--red);font-weight:800;margin:0}
+.pf .nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;max-width:640px}
+.pf .nav .btn{justify-content:center}
+.pf .nav [hidden]{display:none}
+.pf .btn.ghost{background:transparent;color:#000}
+.pf .sum{background:var(--bg);border:2px dashed #000;border-radius:12px;padding:14px 16px;white-space:pre-line;font-size:14px;font-weight:600;margin:0}
+.pf .priv{font-size:14px;font-weight:600;opacity:.8;margin:0}
+/* Loud Lounge form style */
+.pf{background:var(--bg);border:3px solid #000;border-radius:22px;box-shadow:8px 8px 0 var(--green);overflow:hidden}
+.pf>h3{display:flex;align-items:center;gap:12px;padding:18px 24px;background:#000;font-style:italic}
+.pf>h3::before{content:"℞";font-style:normal;display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;background:var(--green);color:#fff;font-size:24px}
+.pst{display:flex;gap:6px;margin:0 0 26px;counter-reset:p}
+.pst li{flex:1;display:block;text-align:left;opacity:1;font-size:13px;color:#000;padding-top:12px;border-top:6px solid #d9cfb4;border-radius:3px}
+.pst li::before{content:counter(p,decimal-leading-zero);display:block;width:auto;height:auto;border:0;border-radius:0;background:none;font-size:22px;font-weight:900;font-style:italic;line-height:1;margin-bottom:2px;color:#b9ad8f}
+.pst li.on{border-top-color:var(--green)}.pst li.on::before{background:none;color:var(--green)}
+.pst li.done{border-top-color:#000}.pst li.done::before{content:counter(p,decimal-leading-zero);background:none;color:#000}
+.pf label:not(.ck)>span:first-child,.pf legend{text-transform:uppercase;font-size:13px;letter-spacing:.04em}
+.pf input:not([type=checkbox]):not([type=radio]),.pf textarea{background:#fff;border:2.5px solid #000;border-radius:14px}
+.pf input:focus,.pf textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(0,135,62,.18)}
+.pfs fieldset{display:flex;flex-wrap:wrap;gap:8px}
+.pfs fieldset>legend{width:100%}
+.pfs fieldset>.rad{display:flex;flex-wrap:wrap;gap:8px}
+.pfs fieldset .ck{position:relative;display:inline-flex;align-items:center;gap:8px;background:#fff;border:2.5px solid #000;border-radius:999px;padding:9px 16px;font-weight:800;font-size:15px;cursor:pointer;transition:background .15s,color .15s}
+.pfs fieldset .ck input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.pfs fieldset .ck:has(input:checked){background:#000;color:var(--bg)}
+.pfs fieldset .ck:has(input[type=checkbox]:checked)::before{content:"✓";color:var(--green);font-weight:900}
+.pfs fieldset .ck:has(input:focus-visible){outline:3px solid var(--green);outline-offset:2px}
+.pfs fieldset .tip{width:100%}
+.pf .tip{background:#000;color:var(--bg);border:0;border-radius:14px;padding:11px 16px}
+.pf .tip::before{content:"!";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-weight:900;font-size:13px;margin-right:8px;vertical-align:1px}
+.pf .sum{position:relative;background:#fff;border:0;border-radius:0;padding:22px 20px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;
+ -webkit-mask:radial-gradient(circle 7px at 50% 0,#0000 98%,#000) 50% 0/18px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 50% 100%/18px 51% repeat-x;
+ mask:radial-gradient(circle 7px at 50% 0,#0000 98%,#000) 50% 0/18px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 50% 100%/18px 51% repeat-x}
+.pfs[data-s="3"]>.ck{background:#fff;border:2px solid #000;border-radius:14px;padding:11px 14px}
+.pfs[data-s="3"]>.ck:has(input:checked){border-color:var(--green);background:#eaf6ee}
+.pf .nav{border-top:2.5px dashed #000;padding-top:20px}
+.pf .nav .btn{border-radius:999px}
+@media(min-width:900px){.pfs{max-width:none;grid-template-columns:1fr 1fr;column-gap:26px}.pfs>fieldset,.pfs>.warn,.pfs>.sum,.pfs>.ck,.pfs>.priv{grid-column:1/-1}.pf .nav{max-width:none}.pfb>p{max-width:640px}}
+
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px;counter-reset:s}
+.steps li{border:2.5px solid var(--line);padding:22px;counter-increment:s;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;font-weight:900;font-size:22px;margin-bottom:14px}
+.steps li b{display:block;font-size:20px;margin-bottom:6px;line-height:1.2}
+.steps li p{margin:0}
+.big{display:flex;flex-wrap:wrap;gap:20px;margin-top:28px}
+.big div{flex:1 1 200px;background:var(--ink);color:var(--bg);padding:22px}
+.big strong{display:block;font-size:clamp(40px,5vw,64px);font-weight:900;line-height:1;letter-spacing:-.03em}
+.big span{font-weight:700}
+.big .free{display:block;margin-top:10px;font-style:normal;font-weight:800;color:#fff}
+
+/* deal */
+.deal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;background:var(--ink);color:var(--bg);padding:22px clamp(16px,3vw,32px);margin:20px 0}
+.deal .s{font-weight:900;font-style:italic;font-size:clamp(26px,3.4vw,40px);color:#ffd23f;line-height:.95;transform:rotate(-4deg);-webkit-text-stroke:1.5px #f08a24}
+.deal .t{font-weight:900;font-size:clamp(21px,2.3vw,30px);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+
+.gstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.gstrip img{width:100%;aspect-ratio:3/4;object-fit:cover;border:2.5px solid var(--line)}
+@media(max-width:700px){.gstrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.revb{border-top:2.5px solid var(--line)}
+.revtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.revtop p{margin:6px 0 0}
+.stars{color:#f5b301;font-size:26px;letter-spacing:3px;line-height:1}
+.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:24px}
+.revs:empty{display:none}
+.rev{border:2.5px solid var(--line);background:#fff;padding:20px;display:grid;gap:10px;align-content:start}
+.rev blockquote{margin:0;font-size:17px;line-height:1.5}
+.rev .who{font-weight:800}.rev .who small{display:block;font-weight:600;opacity:.65}
+/* gallery */
+@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}.gal figcaption{font-size:12px;padding:5px 8px}}
+.gfil{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.gfil button{font-family:inherit;font-weight:800;font-size:15px;padding:9px 16px;border:2.5px solid var(--line);background:var(--bg);color:inherit;border-radius:999px;cursor:pointer}
+.gfil button[aria-pressed=true]{background:#000;color:#fff8e7}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin-top:22px}
+.gal figure{margin:0;position:relative;overflow:hidden;border:2.5px solid var(--line);background:#000;aspect-ratio:3/4}
+.gal figure[hidden]{display:none}
+.gal img,.gal video{width:100%;height:100%;object-fit:cover;display:block}
+.gal button.zoom{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+.gal button.zoom:focus-visible{outline:4px solid var(--green);outline-offset:-4px}
+.gal figcaption{position:absolute;left:0;bottom:0;right:0;padding:7px 12px;font-weight:800;font-size:14px;background:var(--bg);border-top:2.5px solid var(--line);pointer-events:none}
+.gal figure.v figcaption{top:0;bottom:auto;border-top:0;border-bottom:2.5px solid var(--line)}
+#lb{border:0;padding:0;background:transparent;max-width:min(92vw,620px);max-height:92vh}
+#lb::backdrop{background:rgba(0,0,0,.85)}
+#lb img{max-height:86vh;width:auto;margin:auto;border:2.5px solid #fff8e7}
+#lb .lbn{top:50%;transform:translateY(-50%);right:auto;left:8px;width:46px;height:46px;padding:0;font-size:30px;line-height:1;display:grid;place-items:center}#lb #lbN{left:auto;right:8px}#lb .lbn[hidden],#lbC:empty{display:none}
+#lbC{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#000;color:#fff8e7;font-weight:800;font-size:14px;border-radius:999px;padding:4px 12px}
+#lb button{position:absolute;top:8px;right:8px;font:inherit;font-weight:800;font-size:15px;background:#fff8e7;color:#000;border:2.5px solid #000;border-radius:999px;padding:6px 14px;cursor:pointer}
+
+.know{margin-top:36px;border:2.5px solid var(--line);padding:clamp(18px,3vw,32px)}
+.know h3{font-size:clamp(24px,2.8vw,34px);margin-bottom:12px}
+.know ul{list-style:none;margin:20px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px 28px}
+.know li{border-top:2.5px solid var(--line);padding-top:12px}
+.know li b{display:block;font-size:19px;line-height:1.2;margin-bottom:6px}
+.know li:nth-child(2){border-top-color:var(--red)}
+.know li:nth-child(2) b{color:var(--red)}
+.rx2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px;margin-top:28px;align-items:stretch}
+.ticks{list-style:none;margin:0 0 14px;padding:0}
+.ticks li{position:relative;padding:8px 0 8px 36px;font-weight:700;font-size:17px;border-bottom:2px solid var(--soft)}
+.ticks li:last-child{border-bottom:0}
+.ticks li::before{content:"";position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.sea{background:#0b5f6b;color:#fff8e7}
+.seaw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.sea h2{text-transform:uppercase;font-style:italic;font-size:clamp(30px,3.8vw,48px)}
+.sea p{font-size:18px;margin:16px 0 22px}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-bottom:24px}
+.offers div{background:#fff8e7;color:#000;border:2.5px solid #000;padding:16px 18px}
+.offers span{font-weight:800;display:block}
+.offers strong{display:block;font-size:clamp(40px,4.4vw,56px);font-weight:900;line-height:1;letter-spacing:-.03em;margin:6px 0 4px}
+.offers div:last-child strong{color:#00873e}
+.offers small{font-size:14px;font-weight:600}
+.sea .btn{background:var(--green);color:#fff;border-color:#000}
+.scene{width:100%;height:auto;border:2.5px solid #000;display:block;aspect-ratio:4/5;object-fit:cover;max-height:560px}
+@media(max-width:760px){.seaw{grid-template-columns:1fr}.scene{order:-1}}
+.mlay{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:28px;align-items:start}
+.order{position:sticky;top:120px;border:2.5px solid var(--line);background:var(--ink);color:var(--bg);padding:22px;margin-top:22px}
+.order h3{font-size:26px;font-style:italic;text-transform:uppercase;letter-spacing:-.03em}
+.order p{margin:12px 0 16px}
+.order .btn{width:100%;justify-content:center;margin-bottom:10px;border-color:var(--bg)}
+.order .btn.line{background:#06c755;border-color:#06c755;color:#fff}
+.order .num{font-weight:800;font-size:18px;text-align:center;margin:6px 0 12px}
+.order .sub{opacity:.8;margin:0}
+@media(max-width:1000px){.mlay{grid-template-columns:1fr}.order{position:static;order:-1;margin-top:18px}}
+.gl .hcHead,.gl .items.hc li{grid-template-columns:minmax(0,1fr) 104px 104px;gap:12px;align-items:last baseline}
+.gl .hcHead{font-size:15px;padding-bottom:8px;border-bottom:2.5px solid var(--line)}
+.gl .items.hc li{padding:12px 0;border-bottom:2px solid var(--soft)}
+.acc .items li{align-items:center}.gl .nmw,.acc .nmw{display:flex;align-items:center;gap:12px;min-width:0}.gl .nmw>span{min-width:0}
+.gl .rthumb,.acc .rthumb{all:unset;cursor:zoom-in;flex:none;width:56px;height:56px;border:2px solid #000;border-radius:10px;overflow:hidden;background:#000}
+.gl .rthumb img,.acc .rthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.gl .rthumb:focus-visible,.acc .rthumb:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media(max-width:600px){.gl .rthumb,.acc .rthumb{width:48px;height:48px}.acc .nmw{gap:10px}.gl .nmw{gap:10px;grid-column:1/-1}.gl .items.hc li{row-gap:6px}.gl .items.hc li>.pr:nth-child(2){grid-column:2}.gl .items.hc li>.pr:nth-child(3){grid-column:3}}
+.gl .items.hc li:last-child{border-bottom:0}
+.gl .items.hc li .pr{line-height:1.1}
+@media(max-width:600px){.gl .hcHead,.gl .items.hc li{grid-template-columns:minmax(0,1fr) 92px 92px;gap:6px}.gl .items li{font-size:17px}}
+/* visit */
+.visit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.visit{grid-template-columns:1fr}}
+.mapcard{position:relative;min-height:340px;background:var(--green);color:#fff;border:2.5px solid var(--line);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:24px}
+.mapcard svg.island{position:absolute;top:-6%;right:0;width:72%;opacity:.95}
+.mapcard h3{font-size:clamp(28px,3vw,40px);font-style:italic;text-transform:uppercase;position:relative}
+.mapcard p{position:relative;font-weight:600}
+.mapcard .btn{position:relative;align-self:flex-start;background:#fff8e7;color:#000;border-color:#fff8e7}
+.contact{list-style:none;margin:0;padding:0}
+.contact li{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:2px solid var(--soft)}
+.contact li:last-child{border-bottom:0}
+.contact .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);flex:none}
+.contact .ic svg{width:24px;height:24px}
+.contact b{display:block;font-size:18px}
+.contact a{font-weight:700;overflow-wrap:anywhere}
+.hrs{display:grid;grid-template-columns:auto auto;gap:2px 18px;font-weight:600;margin-top:4px}.hrs span:nth-child(even){white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
+.todo{display:inline-block;background:#ffd23f;color:#000;font-size:13px;font-weight:800;padding:2px 8px;border-radius:4px}
+
+/* footer */
+footer{background:#000;color:#fff8e7}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer .fhours p{margin:0 0 12px;font-weight:600}
+footer .fhours b{display:block;font-size:22px;font-weight:900;color:#fff8e7;white-space:nowrap}
+@media(max-width:1000px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer .about{margin-top:16px;max-width:60ch}
+footer .flogo{background:#fff8e7;border-radius:14px;padding:12px 16px;display:inline-block}
+footer .flogo img{height:64px;width:auto}
+footer h3{font-size:16px;margin-bottom:10px;color:#2fb56a}
+footer a{display:block;text-decoration:none;padding:6px 0;font-weight:600}
+footer a:hover{text-decoration:underline}
+footer .legal{grid-column:1/-1;border-top:1.5px solid #3a3a34;padding-top:18px;font-size:14px;opacity:.85;max-width:none}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+
+/* age gate */
+#gate{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:grid;place-items:center;padding:16px}
+#gate[hidden]{display:none}
+#gate .box{background:#fff8e7;color:#000;max-width:460px;width:100%;border:3px solid #000;text-align:center;padding:28px 22px}
+#gate .box img{width:240px;margin:0 auto 10px}
+#gate h2{font-size:30px;margin:6px 0 10px}
+#gate .row{justify-content:center;margin-top:18px}
+#gate .btn{background:#000;color:#fff8e7;border-color:#000}
+#gate .btn.alt{background:transparent;color:#000}
+#gate .no{margin-top:14px;font-weight:700;color:var(--red)}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.25);border:2.5px solid #000}
+.wa svg{width:30px;height:30px}
+.sub{font-size:14px;opacity:.75;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.btn:hover{transform:none}}
+
+/* tidy price column */
+.items:not(.hc) li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center}
+.items li>span:first-child{min-width:0}
+.items li .pr{justify-self:end;text-align:right}
+.add{min-width:4.9em;justify-content:center;box-sizing:border-box}
+.items:not(.hc) li{padding:9px 0;border-bottom:2px solid var(--soft)}
+.items:not(.hc) li:last-child{border-bottom:0}
+.board.wide{grid-column:1/-1}
+@media(min-width:900px){.board.wide .items{columns:2;column-gap:48px}.board.wide .items li{break-inside:avoid}.board.wide .items li:last-child{border-bottom:2px solid var(--soft)}}
+
+.hcHead,.items.hc li,.gl .hcHead,.gl .items.hc li{grid-template-columns:minmax(0,1fr) 104px 104px;column-gap:10px}
+.hcHead>span{text-align:right}
+.items.hc li>.pr{justify-self:end;text-align:right}
+@media(max-width:600px){.hcHead,.items.hc li,.gl .hcHead,.gl .items.hc li{grid-template-columns:minmax(0,1fr) 78px 78px;column-gap:8px}.items.hc .add{min-width:4.3em}}
+
+.gl .add{min-width:0}
+@media(max-width:600px){.gl .hcHead,.gl .items.hc li{grid-template-columns:minmax(0,1fr) 84px 84px;column-gap:6px}}
+@media(max-width:400px){.items.hc li>span:first-child{font-size:15px}}
+
+.deal .t{white-space:normal;min-width:0}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#home" aria-label="The Loud Lounge home"><img src="logo.webp" alt="The Loud Lounge" width="966" height="432"></a>
+  <button id="menuBtn" aria-expanded="false" aria-controls="nav" data-t="navMenu">Menu</button>
+  <nav id="nav">
+   <a href="#home" data-t="nHome">Home</a>
+   <a href="#menu" data-t="nMenu">Menu</a>
+   <a href="#prescriptions" data-t="nRx">Prescriptions</a>
+   <a href="#glass" data-t="nGlass">Glass shop</a>
+   <a href="#gallery" data-t="nGal">Gallery</a>
+   <a href="#visit" data-t="nVisit">Visit us</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+   <button id="lEn" aria-pressed="true" title="English">EN</button><button id="lTh" aria-pressed="false" lang="th" title="ไทย">ไทย</button><button id="lDe" aria-pressed="false" lang="de" title="Deutsch">DE</button><button id="lFr" aria-pressed="false" lang="fr" title="Français">FR</button><button id="lRu" aria-pressed="false" lang="ru" title="Русский">RU</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section data-view="home">
+ <div class="band herob">
+  <div class="hero">
+   <div>
+    <img class="mark" src="logo.webp" alt="The Loud Lounge" width="966" height="432">
+    <h1 data-t="heroH">Herbal dispensary on the beach!
+Koh Samui Thailand</h1>
+    <p data-t="heroP">Thai cannabis flower from the best growers on Samui and the local area. Pull up a seat, order a shake or a coffee, and talk to our staff about today's strains.</p>
+    <div class="row">
+     <a class="btn" href="#menu" data-t="heroB1">See the menu</a>
+     <a class="btn green" href="https://wa.me/66936673259"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span data-t="heroB2">Chat on WhatsApp</span></a>
+    </div>
+   </div>
+   <div class="heroart">
+    <div class="slides" id="slides" aria-roledescription="carousel" aria-label="Photos and videos from The Loud Lounge"></div>
+    <div class="sdots" id="sdots"></div>
+    <img class="gor" src="gorilla.webp" alt="" width="762" height="730" aria-hidden="true">
+   </div>
+  </div>
+ </div>
+ <div class="ticker band" style="padding-block:18px">
+  <div class="wrap">
+   <span data-t="tk1">Thai flower from Samui growers</span>
+   <span data-t="tk2">Glass made on Koh Samui</span>
+   <span data-t="tk3">Prescriptions in 10 minutes</span>
+   <span data-t="tk4">20+ only</span>
+  </div>
+ </div>
+ <div class="band feat">
+  <div class="wrap grid3">
+   <div class="board"><h3 data-t="f1h">The lounge</h3><div class="bd"><p data-t="f1p">Coffee, Thai tea, fruit shakes, milkshakes, protein shakes and ice cream. A relaxed spot to sit, chat and take your time.</p><a href="#menu" data-t="f1a">Drinks menu</a></div></div>
+   <div class="board"><h3 data-t="f2h">Fresh flower</h3><div class="bd"><p data-t="f2p">Fresh drops of Thai flower from local growers, plus pre-rolls. Strains change often, so ask our staff what's in today.</p><a href="#menu" data-t="f2a">Today's strains</a></div></div>
+   <div class="board"><h3 data-t="f3h">Glass shop</h3><div class="bd"><p data-t="f3p">Glass tips, tip kits, cases and joint packers, including pieces handmade by glass artists here on Koh Samui.</p><a href="#glass" data-t="f3a">Browse glass</a></div></div>
+  </div>
+ </div>
+ <div class="notice band">
+  <div class="wrap">
+   <div>
+    <h2 data-t="lawH">A prescription is required to buy cannabis</h2>
+    <p data-t="lawP">Thai law now requires a prescription when purchasing cannabis. We can arrange a 30-day prescription in store. It only takes about 10 minutes. Members cards are available too.</p>
+    <a class="btn" style="background:#fff8e7;color:#000;border-color:#fff8e7" href="#prescriptions" data-t="lawB">How prescriptions work</a>
+   </div>
+   <svg class="badge20" viewBox="0 0 200 200" role="img" aria-label="20 plus only"><circle cx="100" cy="100" r="96" fill="#fff8e7"/><path d="M167.7 75.4A72 72 0 1 1 118.6 30.5" fill="none" stroke="#00873e" stroke-width="13"/><text x="100" y="126" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="900" font-size="70" letter-spacing="-3" fill="#000">20</text><path d="M149 33v28M135 47h28" stroke="#000" stroke-width="10"/></svg>
+  </div>
+ </div>
+ <div class="sea band">
+  <div class="wrap seaw">
+   <div>
+    <h2 data-t="kyH">Kayaks and snorkeling on Bang Po Beach</h2>
+    <p data-t="kyP">We're right on the beach. Take a kayak out on calm morning water or paddle into the sunset, and borrow snorkel gear to explore the water.</p>
+    <div class="offers">
+     <div><span data-t="ky1">Kayak rental</span><strong>฿150</strong><small data-t="ky1s">per hour, available all day</small></div>
+     <div><span data-t="ky2">Snorkel equipment</span><strong data-t="free">Free</strong><small data-t="ky2s">for our customers</small></div>
+    </div>
+    <p style="margin:0 0 10px;font-weight:800" data-t="kyB">Message the shop to book</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://wa.me/66936673259" style="flex:1;min-width:130px;justify-content:center;text-align:center">WhatsApp</a><a class="btn" href="https://line.me/ti/p/Pv8hV-YPYu" style="flex:1;min-width:130px;justify-content:center;text-align:center;background:#06c755;color:#fff;border-color:#06c755">LINE</a></div>
+   </div>
+   <div><div class="kwrap"><div class="slides kslides" id="kslides" aria-label="Videos of kayaking off Bang Po Beach"></div><a class="kbadge" href="https://wa.me/66936673259"><span data-t="kbT">Kayak rental</span><b>฿150</b><small data-t="kbS">per hour · book on WhatsApp</small></a></div><div class="sdots kdots" id="kdots"></div></div>
+  </div>
+ </div>
+ <div class="band revb">
+  <div class="wrap">
+   <div class="revtop">
+    <div>
+     <h2 data-t="revH">What our guests say</h2>
+     <p data-t="revP">Reviews from our guests on Google Maps.</p>
+    </div>
+    <div class="row">
+     <a class="btn" href="https://maps.app.goo.gl/5rvJh4Hwcm62u6hz7" data-t="revB1">Read our Google reviews</a>
+     <a class="btn alt" href="https://maps.app.goo.gl/5rvJh4Hwcm62u6hz7" data-t="revB2">Leave us a review</a>
+    </div>
+   </div>
+   <div class="revs" id="revs"></div>
+  </div>
+ </div>
+</section>
+
+<!-- MENU -->
+<section data-view="menu">
+ <div class="band"><div class="wrap">
+  <h2 data-t="mH">Menu</h2>
+  <div class="mlay"><div>
+  <div class="tabs" role="tablist">
+   <button role="tab" id="tDrinks" aria-selected="true" aria-controls="pDrinks" data-t="tDrinks">Drinks</button>
+   <button role="tab" id="tSn" aria-selected="false" aria-controls="pSn" data-t="tSn">Snacks</button>
+   <button role="tab" id="tCan" aria-selected="false" aria-controls="pCan" data-t="tCan">Cannabis</button>
+   <button role="tab" id="tAcc" aria-selected="false" aria-controls="pAcc" data-t="tAcc">Accessories</button>
+   <button role="tab" id="tGl" aria-selected="false" aria-controls="pGl" data-t="tGl">Glass</button>
+   <button role="tab" id="tMed" aria-selected="false" aria-controls="pMed" data-t="tMed">Infused drinks</button>
+   <button role="tab" id="tNic" aria-selected="false" aria-controls="pNic" data-t="tNic">Nicotine</button>
+  </div>
+  <p class="stkNote" id="stkNote" hidden></p>
+  <div id="pDrinks" role="tabpanel" aria-labelledby="tDrinks"></div>
+  <div id="pCan" role="tabpanel" aria-labelledby="tCan" hidden>
+   <div class="instore"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><p data-t="canNote">Prices and deals are available in store only. A valid prescription is required to buy cannabis, and stock changes often, so message us to check what's in today.</p></div>
+   <div class="grid2" id="canGrid"></div>
+  </div>
+  <div id="pMed" role="tabpanel" aria-labelledby="tMed" hidden>
+   <div class="instore"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><p data-t="medNote">Infused drinks contain cannabis and are served in store only, to guests aged 20+ with a prescription. Prices in store.</p></div>
+   <div class="grid2" id="medGrid"></div>
+  </div>
+  <div id="pNic" role="tabpanel" aria-labelledby="tNic" hidden>
+   <div class="instore"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><p data-t="nicNote">Nicotine products are sold in store only, to adults aged 20 and over. Nicotine is addictive.</p></div>
+   <div class="grid2" id="nicGrid"></div>
+  </div>
+  <div id="pSn" role="tabpanel" aria-labelledby="tSn" hidden><div class="grid2" id="snGrid"></div></div>
+  <div id="pAcc" role="tabpanel" aria-labelledby="tAcc" hidden><div class="grid2" id="accGrid"></div></div>
+  <div id="pGl" role="tabpanel" aria-labelledby="tGl" hidden><div class="grid2" id="glassGrid2"></div><p class="note" style="margin-top:14px"><a href="#glass" data-t="glMore">See the full glass shop</a></p></div>
+  </div>
+  <aside class="order">
+   <h3 data-t="oH">Message us to order</h3>
+   <p data-t="oP">Send us a message on WhatsApp or LINE to order drinks, ask what's in stock today, or check on glass pieces.</p>
+   <a class="btn green" href="https://wa.me/66936673259"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>WhatsApp</a>
+   <a class="btn line" href="https://line.me/ti/p/Pv8hV-YPYu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-5.9A7.3 7.3 0 0 0 22 11c0-4.4-4.5-8-10-8Z"/></svg>LINE</a>
+   <p class="num">+66 93 667 3259</p>
+   <p class="sub" data-t="oNote">Cannabis is sold in store only, with a valid prescription. We can't take cannabis orders by message.</p>
+  </aside>
+  </div>
+ </div></div>
+</section>
+
+<!-- PRESCRIPTIONS -->
+<section data-view="prescriptions">
+ <div class="band"><div class="wrap">
+  <h2 data-t="rxH">Prescriptions and members cards</h2>
+  <p style="margin-top:16px;font-size:18px" data-t="rxP">Thai law now requires a prescription when purchasing cannabis. You must be 20 or older. We can set you up in store, and it only takes about 10 minutes.</p>
+  <button type="button" class="btn green rxgo" id="pfGo" data-t="pfGo">Fill in your form before you visit</button>
+  <ol class="steps">
+   <li><b data-t="s1h">Ask our staff</b><p data-t="s1p">Let the team know you'd like a prescription. Bring photo ID that shows you're 20 or older.</p></li>
+   <li><b data-t="s2h">Short consultation</b><p data-t="s2p">A quick consultation in store. The whole process only takes about 10 minutes.</p></li>
+   <li><b data-t="s3h">30-day prescription</b><p data-t="s3p">Your prescription is valid for 30 days and covers up to 30 grams of cannabis flower in that time. Ask about a members card for repeat visits.</p></li>
+  </ol>
+  <div class="rx2">
+   <div class="board"><h3 data-t="brH">What to bring</h3><div class="bd"><ul class="ticks">
+    <li data-t="br1">Your passport, or Thai ID card, showing you're 20 or older</li>
+    <li data-t="br2">A list of any medicines or supplements you take</li>
+    <li data-t="br3">Any medical records or doctor's notes about your condition, if you have them</li>
+    <li data-t="br4">Your current Thai prescription, if you're renewing</li>
+   </ul></div></div>
+   <div class="board"><h3 data-t="cdH">Recognised conditions</h3><div class="bd">
+    <p data-t="cdP">Under current Thai rules, cannabis flower can be prescribed for these conditions:</p>
+    <ul class="ticks">
+     <li data-t="cd1">Insomnia or sleep problems</li>
+     <li data-t="cd2">Chronic pain, including back, muscle and joint pain</li>
+     <li data-t="cd3">Migraine and headaches</li>
+     <li data-t="cd4">Stress and anxiety</li>
+     <li data-t="cd5">Loss of appetite</li>
+    </ul>
+    <p class="sub" data-t="cdNote">The practitioner makes the final decision after your consultation, and a prescription isn't guaranteed. Foreign prescriptions and medical cards aren't accepted.</p>
+   </div></div>
+  </div>
+  <div class="big">
+   <div><strong>฿400</strong><span data-t="b1">30-day prescription</span><em class="free" data-t="b1f">Spend ฿1,500 for a free prescription</em></div>
+   <div><strong>30g</strong><span data-t="b4">of flower over 30 days</span></div>
+   <div><strong>10 <span style="font-size:.45em" data-t="min">min</span></strong><span data-t="b2">from start to finish</span></div>
+   <div style="background:var(--green);color:#fff"><strong>20+</strong><span data-t="b3">ID required</span></div>
+  </div>
+  <div class="pf" id="pf">
+   <h3 data-t="pfH">Prescription form</h3>
+   <div class="pfb">
+    <p data-t="pfP">Save time in store: fill this in and send it to us on WhatsApp. Your prescription is issued in store after a short consultation with our practitioner.</p>
+    <ol class="pst" id="pst"><li class="on" data-t="pfS1">About you</li><li data-t="pfS2">Medical info</li><li data-t="pfS3">Confirm and send</li></ol>
+    <div class="pfs" data-s="1">
+     <label><span><span data-t="pfName">Full name</span> <span class="req">*</span></span><input id="pfName" autocomplete="name" required data-ph="pfNameH" placeholder="As shown on your passport or ID"></label>
+     <label><span><span data-t="pfDob">Date of birth</span> <span class="req">*</span></span><input id="pfDob" type="date" required></label>
+     <label><span><span data-t="pfNat">Nationality</span> <span class="req">*</span></span><input id="pfNat" list="pfNats" autocomplete="off" required></label>
+     <datalist id="pfNats"><option value="Thai"><option value="Australian"><option value="Austrian"><option value="Belgian"><option value="British"><option value="Canadian"><option value="Chinese"><option value="Czech"><option value="Danish"><option value="Dutch"><option value="Finnish"><option value="French"><option value="German"><option value="Indian"><option value="Irish"><option value="Israeli"><option value="Italian"><option value="Japanese"><option value="Korean"><option value="Malaysian"><option value="New Zealander"><option value="Norwegian"><option value="Polish"><option value="Portuguese"><option value="Russian"><option value="Singaporean"><option value="South African"><option value="Spanish"><option value="Swedish"><option value="Swiss"><option value="Ukrainian"><option value="American"></datalist>
+     <label><span><span data-t="pfId">Passport or ID number</span> <span class="req">*</span></span><input id="pfId" required autocomplete="off"></label>
+     <label><span><span data-t="pfPhone">Phone or WhatsApp number</span> <span class="opt" data-t="pfOpt">(optional)</span></span><input id="pfPhone" type="tel" autocomplete="tel"></label>
+    </div>
+    <div class="pfs" data-s="2" hidden>
+     <fieldset><legend><span data-t="pfCond">What would you like a prescription for?</span> <span class="req">*</span></legend>
+      <label class="ck"><input type="checkbox" name="pfC" value="Insomnia or sleep problems"><span data-t="cd1">Insomnia or sleep problems</span></label>
+      <label class="ck"><input type="checkbox" name="pfC" value="Chronic pain"><span data-t="cd2">Chronic pain, including back, muscle and joint pain</span></label>
+      <label class="ck"><input type="checkbox" name="pfC" value="Migraine and headaches"><span data-t="cd3">Migraine and headaches</span></label>
+      <label class="ck"><input type="checkbox" name="pfC" value="Stress and anxiety"><span data-t="cd4">Stress and anxiety</span></label>
+      <label class="ck"><input type="checkbox" name="pfC" value="Loss of appetite"><span data-t="cd5">Loss of appetite</span></label>
+     </fieldset>
+     <fieldset><legend><span data-t="pfLen">How long have you had this condition?</span> <span class="req">*</span></legend><div class="rad"><label class="ck"><input type="radio" name="pfL" value="Less than 3 months"><span data-t="pfL1">Less than 3 months</span></label><label class="ck"><input type="radio" name="pfL" value="3 to 6 months"><span data-t="pfL2">3 to 6 months</span></label><label class="ck"><input type="radio" name="pfL" value="6 to 12 months"><span data-t="pfL3">6 to 12 months</span></label><label class="ck"><input type="radio" name="pfL" value="More than a year"><span data-t="pfL4">More than a year</span></label></div>
+      <p class="tip" data-t="pfLenTip">Your condition must have lasted longer than 3 months to qualify for a prescription.</p></fieldset>
+     <p class="warn" id="pfLenW" hidden data-t="pfLenW">Sorry, we can only prescribe for a condition you've had for longer than 3 months.</p>
+     <label><span><span data-t="pfMeds">Medicines or supplements you take</span> <span class="opt" data-t="pfOpt">(optional)</span></span><textarea id="pfMeds" rows="2"></textarea></label>
+     <label><span><span data-t="pfAll">Allergies or other health conditions</span> <span class="opt" data-t="pfOpt">(optional)</span></span><textarea id="pfAll" rows="2"></textarea></label>
+     <fieldset><legend><span data-t="pfUsed">Have you used cannabis before?</span> <span class="req">*</span></legend><div class="rad"><label class="ck"><input type="radio" name="pfU" value="Yes"><span data-t="pfYes">Yes</span></label><label class="ck"><input type="radio" name="pfU" value="No"><span data-t="pfNoA">No</span></label></div></fieldset>
+     <fieldset><legend><span data-t="pfPreg">Are you pregnant or breastfeeding?</span> <span class="req">*</span></legend><div class="rad"><label class="ck"><input type="radio" name="pfP" value="Yes"><span data-t="pfYes">Yes</span></label><label class="ck"><input type="radio" name="pfP" value="No"><span data-t="pfNoA">No</span></label></div></fieldset>
+     <p class="warn" id="pfPregW" hidden data-t="pfPregW">Sorry, cannabis can't be prescribed if you're pregnant or breastfeeding.</p>
+    </div>
+    <div class="pfs" data-s="3" hidden>
+     <label><span><span data-t="pfVisit">When are you planning to visit?</span> <span class="opt" data-t="pfOpt">(optional)</span></span><input id="pfVisit" data-ph="pfVisitH" placeholder="For example: today at 4pm"></label>
+     <p class="sum" id="pfSum"></p>
+     <label class="ck"><input type="checkbox" id="pfK1"><span data-t="pfK1">I'm 20 or older</span></label>
+     <label class="ck"><input type="checkbox" id="pfK2"><span data-t="pfK2">The information I've given is true</span></label>
+     <label class="ck"><input type="checkbox" id="pfK3"><span data-t="pfK3">I understand the practitioner decides after a consultation, and a prescription isn't guaranteed</span></label>
+     <label class="ck"><input type="checkbox" id="pfK4"><span data-t="pfK4">I agree to The Loud Lounge using these details only to arrange my prescription</span></label>
+     <label><span><span data-t="pfSign">Type your full name to confirm</span> <span class="req">*</span></span><input id="pfSign" autocomplete="off"></label>
+     <p class="priv" data-t="pfPriv">This form isn't stored on our website. It goes straight from your phone to our WhatsApp or LINE. Remember to bring your passport or Thai ID.</p>
+    </div>
+    <p class="err" id="pfErr" role="alert" hidden></p>
+    <div class="nav"><button type="button" class="btn ghost" id="pfBack" hidden><span data-t="pfBack">← Back</span></button><button type="button" class="btn green" id="pfNext"><span data-t="pfNext">Next →</span></button><a class="btn green" id="pfWA" hidden target="_blank" rel="noopener" href="https://wa.me/66936673259"><span data-t="pfSend">Send on WhatsApp</span></a><button type="button" class="btn" id="pfLN" hidden><span data-t="pfLine">Copy and open LINE</span></button></div>
+   </div>
+  </div>
+  <div class="know">
+   <h3 data-t="kH">Good to know: the rules in Thailand</h3>
+   <p data-t="kP">We want every guest to have a relaxed, trouble-free time on Samui. Here's a quick, friendly guide to the current rules.</p>
+   <ul>
+    <li><b data-t="k1h">Your prescription covers 30g for 30 days</b><span data-t="k1p">One prescription covers up to 30 grams of cannabis flower over 30 days. Foreign prescriptions and medical cards aren't valid in Thailand.</span></li>
+    <li><b data-t="k2h">No smoking in public</b><span data-t="k2p">Smoking cannabis in public places, such as beaches, streets, parks and restaurants, is treated as a public nuisance, even with a prescription. Fines go up to ฿25,000, with up to 3 months in prison. You're welcome to relax in our lounge, or enjoy it in a private place.</span></li>
+    <li><b data-t="k3h">Carry your prescription</b><span data-t="k3p">Keep your prescription with you whenever you carry cannabis, and keep it in the bag or packaging it came in. Only carry what your prescription covers.</span></li>
+    <li><b data-t="k4h">Don't take it out of Thailand</b><span data-t="k4p">Taking cannabis out of the country counts as smuggling and carries heavy penalties, including prison. Most countries also ban bringing it in. Please finish or leave it before you fly.</span></li>
+    <li><b data-t="k5h">Who can't buy</b><span data-t="k5p">Cannabis is not sold to anyone under 20, to students, or to anyone who is pregnant or breastfeeding.</span></li>
+    <li><b data-t="k6h">No vapes, no driving</b><span data-t="k6p">Vapes and e-cigarettes are illegal in Thailand, including THC vapes. Never drive or ride a scooter after using cannabis.</span></li>
+   </ul>
+   <p class="sub" data-t="kNote">This is general guidance, not legal advice. Thai cannabis rules change often. Ask our staff if you're unsure about anything.</p>
+  </div>
+  <p class="sub" style="margin-top:18px" data-t="rxSmall">Prescription offers change from time to time. Speak to staff about details.</p>
+  <div class="row" style="margin-top:12px"><a class="btn green" href="https://wa.me/66936673259" data-t="rxB">Ask us on WhatsApp</a><a class="btn alt" href="https://line.me/ti/p/Pv8hV-YPYu" data-t="rxL">Message us on LINE</a></div>
+ </div></div>
+</section>
+
+<!-- GLASS -->
+<section data-view="glass">
+ <div class="band"><div class="wrap">
+  <h2 data-t="gH">Glass shop</h2>
+  <p style="margin-top:16px;font-size:18px" data-t="gP">Glass tips, cases and tools. Part of our range is handmade by glass artists here on Koh Samui.</p>
+  <div class="grid2" id="glassGrid" style="margin-top:24px"></div>
+  <div class="gstrip"><img src="media/gl1.webp" alt="Handmade glass tip set" loading="lazy"><img src="media/gl24.webp" alt="Riptip XXL" loading="lazy"><img src="media/gl35.webp" alt="Glass pendant packer" loading="lazy"><img src="media/gl29.webp" alt="Handmade fumed glass tips" loading="lazy"></div>
+ </div></div>
+</section>
+
+<!-- GALLERY -->
+<section data-view="gallery">
+ <div class="band"><div class="wrap">
+  <h2 data-t="galH">Gallery</h2>
+  <p style="margin-top:16px;font-size:18px" data-t="galP">A look inside The Loud Lounge.</p>
+  <div class="gfil" id="gfil" role="group" aria-label="Filter photos">
+   <button type="button" data-f="all" aria-pressed="true" data-t="fAll">All</button>
+   <button type="button" data-f="beach" aria-pressed="false" data-t="fBeach">Lounge &amp; beach</button>
+   <button type="button" data-f="drinks" aria-pressed="false" data-t="fDrinks">Drinks</button>
+   <button type="button" data-f="flower" aria-pressed="false" data-t="fFlower">Flower</button>
+   <button type="button" data-f="glass" aria-pressed="false" data-t="fGlass">Glass</button>
+  </div>
+  <div class="gal" id="gal"></div>
+  
+ </div></div>
+</section>
+
+<!-- VISIT -->
+<section data-view="visit">
+ <div class="band"><div class="wrap">
+  <h2 data-t="vH">Visit us</h2>
+  <div class="visit" style="margin-top:24px">
+   <div class="mapcard">
+    <svg class="island" viewBox="0 0 200 200" aria-hidden="true"><path d="M70 30c22-12 58-10 78 8 18 16 26 44 20 70-6 28-26 52-54 58-30 7-62-6-78-30-14-22-12-52 0-72 8-14 20-26 34-34Z" fill="#fff8e7" opacity=".16"/><path d="M84 52c16-8 42-6 56 8 12 12 16 32 10 50-6 20-22 34-42 36-22 2-42-10-50-28-6-16-2-36 10-50 4-6 10-12 16-16Z" fill="#fff8e7" opacity=".22"/><circle cx="118" cy="96" r="10" fill="#000"/><circle cx="118" cy="96" r="4" fill="#fff8e7"/></svg>
+    <h3 data-t="vPlace">Bang Po Beach, Koh Samui</h3>
+    <p data-t="vMap">Find us on Google Maps for directions, photos and reviews.</p>
+    <a class="btn" href="https://maps.app.goo.gl/5rvJh4Hwcm62u6hz7" data-t="vMapB">Open in Google Maps</a>
+   </div>
+   <div class="board"><div class="hd" data-t="vContact">Contact and hours</div><div class="bd">
+    <ul class="contact">
+     <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b data-t="vHours">Opening hours</b><span class="hrs"><span data-t="hMT">Monday – Tuesday</span><span>10am – 10pm</span><span data-t="hWS">Wednesday – Sunday</span><span>8.30am – 12.30am</span></span></div></li>
+     <li><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></span><div><b>WhatsApp</b><a href="https://wa.me/66936673259">+66 93 667 3259</a></div></li>
+     <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/></svg></span><div><b>LINE</b><a href="https://line.me/ti/p/Pv8hV-YPYu" data-t="vLine">Add us on LINE</a></div></li>
+     <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><div><b>Instagram</b><a href="https://www.instagram.com/theloudloungesamui/">@theloudloungesamui</a></div></li>
+     <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg></span><div><b data-t="vPhone">Phone</b><a href="tel:+66936673259">+66 93 667 3259</a></div></li>
+    </ul>
+   </div></div>
+  </div>
+ </div></div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <div>
+   <span class="flogo"><img src="logo.webp" alt="The Loud Lounge" width="966" height="432"></span>
+   <p class="about" data-t="fP">Relax &amp; unwind at The Loud Lounge, a premier medical cannabis dispensary and cannabis shop on Bang Po Beach, Koh Samui, Thailand. We offer high-grade craft cannabis, medical cannabis flower, top-shelf weed, locally grown organic cannabis, pre-rolls &amp; more. Our team can help you find the right cannabis for relaxation, creativity, pain relief and sleep support. Prescriptions available in store. Enjoy our beachside cannabis lounge or take it to-go. We also offer kayak rental, snorkeling, fresh coffee, fruit shakes, protein shakes and milkshakes. Shop ZYN, VELO and nicotine snus. Good weed, good drinks, beach vibes. Pull up, chill out and come say high at The Loud Lounge. 💚😶‍🌫️</p>
+  </div>
+  <div><h3 data-t="fPages">Pages</h3>
+   <a href="#menu" data-t="nMenu">Menu</a><a href="#prescriptions" data-t="nRx">Prescriptions</a><a href="#glass" data-t="nGlass">Glass shop</a><a href="#gallery" data-t="nGal">Gallery</a><a href="#visit" data-t="nVisit">Visit us</a>
+  </div>
+  <div class="fhours"><h3 data-t="vHours">Opening hours</h3>
+   <p><span data-t="hMT">Monday – Tuesday</span><b>10am – 10pm</b></p>
+   <p><span data-t="hWS">Wednesday – Sunday</span><b>8.30am – 12.30am</b></p>
+  </div>
+  <div><h3 data-t="fContact">Contact</h3>
+   <a href="https://wa.me/66936673259">WhatsApp +66 93 667 3259</a><a href="https://line.me/ti/p/Pv8hV-YPYu">LINE</a><a href="https://www.instagram.com/theloudloungesamui/">Instagram</a><a href="https://maps.app.goo.gl/5rvJh4Hwcm62u6hz7">Google Maps</a>
+  </div>
+  <p class="legal" data-t="legal">For adults 20+ only. A valid prescription is required to purchase cannabis in Thailand. No cannabis is sold or delivered online. Please consume responsibly and never drive after use.</p>
+ </div>
+</footer>
+
+  <button type="button" class="bbar" id="bBar" hidden><span data-t="bView">View my order</span><b id="bCount">0</b><span id="bSum"></span></button>
+  <dialog id="lb" aria-label="Photo"><img id="lbImg" alt=""><button type="button" id="lbX" data-t="close">Close</button><button type="button" id="lbP" class="lbn" aria-label="Previous photo">‹</button><button type="button" id="lbN" class="lbn" aria-label="Next photo">›</button><span id="lbC"></span></dialog>
+<dialog id="bDlg" class="bdlg" aria-labelledby="bH">
+   <div class="hd"><h2 id="bH" data-t="bH">Your order</h2><button type="button" id="bX" aria-label="Close">×</button></div>
+   <div class="bb">
+    <ul class="bl" id="bList"></ul>
+    <div class="btot"><span data-t="bTot">Total</span><span id="bTotal"></span></div>
+    <div class="two"><label><span data-t="bName">Your name</span><input id="bN" autocomplete="name"></label><label><span data-t="bWhen">Time</span><input id="bT" placeholder="Now"></label></div>
+    <label><span data-t="bHow">Pick up or delivery</span><select id="bW"><option value="Pick up at the bar" data-t="bW1">Pick up at the bar</option><option value="Delivery" data-t="bW3">Delivery</option></select></label>
+    <p class="dnote" id="bKy" hidden data-t="bKy">Kayak rental is pick up at the lounge only, so delivery isn't available for this order.</p>
+    <div class="dwrap" id="bDel" hidden><label><span data-t="bAd">Delivery address</span><input id="bAd" autocomplete="street-address" data-ph="bAdH" placeholder="Hotel, villa or address and room number"></label><p class="dnote" data-t="bDelN">Delivery is for drinks and glass only. We'll confirm the time and any delivery fee when we reply. You can also send us your location on WhatsApp.</p></div>
+    <label><span data-t="bNote">Note</span><textarea id="bNo" rows="2"></textarea></label>
+    <a class="btn green" id="bWA" href="https://wa.me/66936673259" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg><span data-t="bSendWA">Send order on WhatsApp</span></a>
+    <button type="button" class="btn" id="bLN"><span data-t="bSendLN">Copy order and open LINE</span></button>
+    <p class="fine" data-t="bFine">We'll reply to confirm your order. Pay at the bar when you collect. Cannabis can't be ordered online: please visit us in store.</p>
+    <button type="button" class="clr" id="bClr" data-t="bClr">Empty my order</button>
+   </div>
+  </dialog>
+<a class="wa" href="https://wa.me/66936673259" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateH" hidden>
+ <div class="box">
+  <img src="logo.webp" alt="The Loud Lounge" width="966" height="432">
+  <h2 id="gateH" data-t="gateH">Are you 20 or older?</h2>
+  <p style="margin:0 auto" data-t="gateP">This website contains information about cannabis and is only for adults aged 20 and over.</p>
+  <div class="row"><button class="btn" id="gYes" data-t="gYes">Yes, I'm 20+</button><button class="btn alt" id="gNo" data-t="gNo">No</button></div>
+  <p class="no" id="gMsg" hidden data-t="gMsg">Sorry, you must be 20 or older to visit this website.</p>
+ </div>
+</div>
+
+<script>
+{
+const T={
+en:{},
+th:{"tDrinks": "เครื่องดื่ม", "tGl": "แก้ว", "glMore": "ดูร้านแก้วทั้งหมด","tSn": "ขนม", "hBisc": "บิสกิต", "hChoc": "ช็อกโกแลต", "hCans": "เครื่องดื่มเย็น", "a_Slow burn": "เผาไหม้ช้า", "a_500ml": "500 มล.", "a_1.5 litre": "1.5 ลิตร", "a_Chocolate malt milk": "นมมอลต์รสช็อกโกแลต","tAcc": "อุปกรณ์เสริม", "hPap": "กระดาษและโคน", "hTipF": "ทิปและฟิลเตอร์", "hGear": "ที่บด ไฟแช็ก และอื่นๆ", "a_Papers + tips": "กระดาษ + ทิป", "a_Activated carbon filters": "ฟิลเตอร์คาร์บอน", "a_Empty replacement": "กระบอกเปล่าสำรอง","gGK": "ทิปแก้วกัญชา Green Karma","gPack": "ที่อัดแก้วแบบจี้ห้อยคอ","bKy": "การเช่าคายัคต้องมารับที่ร้านเท่านั้น ออเดอร์นี้จึงจัดส่งไม่ได้","bHow": "รับเองหรือจัดส่ง", "bW3": "จัดส่ง", "bAd": "ที่อยู่จัดส่ง", "bAdH": "ชื่อโรงแรม วิลล่า หรือที่อยู่ และเลขห้อง", "bDelN": "จัดส่งเฉพาะเครื่องดื่มและสินค้าแก้วเท่านั้น เราจะยืนยันเวลาและค่าส่ง (ถ้ามี) เมื่อตอบกลับ หรือส่งโลเคชันให้เราทาง WhatsApp ได้เลย","pfLen": "คุณมีอาการนี้มานานเท่าไหร่", "pfL1": "น้อยกว่า 3 เดือน", "pfL2": "3 ถึง 6 เดือน", "pfL3": "6 ถึง 12 เดือน", "pfL4": "มากกว่า 1 ปี", "pfLenTip": "อาการของคุณต้องเป็นมานานกว่า 3 เดือนจึงจะขอใบสั่งแพทย์ได้", "pfLenW": "ขออภัย เราสั่งจ่ายได้เฉพาะอาการที่เป็นมานานกว่า 3 เดือนเท่านั้น","gKit": "ชุดปลายแก้วทำมือ", "gJay": "กล่อง Jay micro case", "gRip": "ปลายแก้ว Riptip", "gXXL": "Riptip XXL", "gFumed": "ปลายแก้วทำมือลายควัน","pfGo": "กรอกแบบฟอร์มก่อนมาที่ร้าน", "pfH": "แบบฟอร์มขอใบสั่งแพทย์", "pfP": "ประหยัดเวลาที่ร้าน: กรอกแบบฟอร์มนี้แล้วส่งให้เราทาง WhatsApp ใบสั่งแพทย์จะออกที่ร้านหลังการปรึกษาสั้นๆ กับผู้ประกอบวิชาชีพของเรา", "pfS1": "ข้อมูลของคุณ", "pfS2": "ข้อมูลสุขภาพ", "pfS3": "ยืนยันและส่ง", "pfName": "ชื่อ-นามสกุล", "pfNameH": "ตามหนังสือเดินทางหรือบัตรประชาชน", "pfDob": "วันเดือนปีเกิด", "pfNat": "สัญชาติ", "pfId": "เลขหนังสือเดินทางหรือบัตรประชาชน", "pfPhone": "เบอร์โทรหรือ WhatsApp", "pfOpt": "(ไม่บังคับ)", "pfCond": "คุณต้องการใบสั่งแพทย์สำหรับอาการใด", "pfMeds": "ยาหรืออาหารเสริมที่คุณใช้อยู่", "pfAll": "อาการแพ้หรือโรคประจำตัวอื่นๆ", "pfUsed": "คุณเคยใช้กัญชามาก่อนหรือไม่", "pfYes": "เคย / ใช่", "pfNoA": "ไม่", "pfPreg": "คุณกำลังตั้งครรภ์หรือให้นมบุตรหรือไม่", "pfPregW": "ขออภัย ไม่สามารถสั่งจ่ายกัญชาให้ผู้ที่ตั้งครรภ์หรือให้นมบุตรได้", "pfVisit": "คุณวางแผนจะมาที่ร้านเมื่อไหร่", "pfVisitH": "เช่น วันนี้ 4 โมงเย็น", "pfK1": "ฉันอายุ 20 ปีขึ้นไป", "pfK2": "ข้อมูลที่ให้ไว้เป็นความจริง", "pfK3": "ฉันเข้าใจว่าผู้ประกอบวิชาชีพจะตัดสินใจหลังการปรึกษา และไม่รับประกันว่าจะได้รับใบสั่งแพทย์", "pfK4": "ฉันยินยอมให้ The Loud Lounge ใช้ข้อมูลนี้เพื่อจัดทำใบสั่งแพทย์เท่านั้น", "pfSign": "พิมพ์ชื่อ-นามสกุลเพื่อยืนยัน", "pfPriv": "แบบฟอร์มนี้ไม่ได้ถูกเก็บไว้บนเว็บไซต์ ข้อมูลจะส่งจากโทรศัพท์ของคุณไปยัง WhatsApp หรือ LINE ของเราโดยตรง อย่าลืมนำหนังสือเดินทางหรือบัตรประชาชนมาด้วย", "pfBack": "← ย้อนกลับ", "pfNext": "ถัดไป →", "pfSend": "ส่งทาง WhatsApp", "pfLine": "คัดลอกและเปิด LINE", "pfReq": "กรุณากรอกข้อมูลที่จำเป็นให้ครบ", "pfAge": "คุณต้องมีอายุ 20 ปีขึ้นไปจึงจะขอใบสั่งแพทย์ได้", "pfConf": "กรุณาติ๊กทุกช่องและพิมพ์ชื่อเพื่อยืนยัน", "pfCopied": "คัดลอกแบบฟอร์มแล้ว วางในแชท LINE ของเราได้เลย",navMenu:"เมนู",nHome:"หน้าแรก",nMenu:"เมนู",nRx:"ใบสั่งแพทย์",nGlass:"ร้านแก้ว",nGal:"แกลเลอรี",nVisit:"ติดต่อเรา",
+heroH:"ร้านสมุนไพรริมชายหาด!\nเกาะสมุย ประเทศไทย",heroP:"ดอกกัญชาไทยจากผู้ปลูกที่ดีที่สุดบนเกาะสมุยและพื้นที่ใกล้เคียง นั่งพักผ่อน สั่งเชคหรือกาแฟ แล้วสอบถามพนักงานเกี่ยวกับสายพันธุ์ประจำวัน",
+heroB1:"ดูเมนู",heroB2:"แชทผ่าน WhatsApp",years:"ปีบนเกาะสมุย",
+tk1:"ดอกไทยจากผู้ปลูกบนสมุย",tk2:"แก้วทำมือบนเกาะสมุย",tk3:"ใบสั่งแพทย์ใน 10 นาที",tk4:"อายุ 20 ปีขึ้นไปเท่านั้น",
+f1h:"เลานจ์",f1p:"กาแฟ ชาไทย ผลไม้ปั่น มิลค์เชค โปรตีนเชค และไอศกรีม มุมสบาย ๆ สำหรับนั่งคุยและพักผ่อน",f1a:"เมนูเครื่องดื่ม",
+f2h:"ดอกสด",f2p:"ดอกกัญชาไทยใหม่จากผู้ปลูกในพื้นที่ และพรีโรล สายพันธุ์เปลี่ยนบ่อย สอบถามพนักงานว่าวันนี้มีอะไรบ้าง",f2a:"สายพันธุ์วันนี้",
+f3h:"ร้านแก้ว",f3p:"ทิปแก้ว ชุดทิป เคส และที่อัดโรล รวมถึงชิ้นงานทำมือจากศิลปินแก้วบนเกาะสมุย",f3a:"ดูสินค้าแก้ว",
+lawH:"ต้องมีใบสั่งแพทย์ในการซื้อกัญชา",lawP:"กฎหมายไทยกำหนดให้ต้องมีใบสั่งแพทย์เมื่อซื้อกัญชา เราสามารถจัดทำใบสั่งแพทย์ 30 วันได้ที่ร้าน ใช้เวลาประมาณ 10 นาที และมีบัตรสมาชิกด้วย",lawB:"ขั้นตอนการขอใบสั่งแพทย์",
+mH:"เมนู",tDrinks:"เครื่องดื่ม",tCan:"กัญชา",tMed:"เครื่องดื่มผสมกัญชา",
+canNote:"ราคาและโปรโมชันมีให้สอบถามที่ร้านเท่านั้น ต้องมีใบสั่งแพทย์ในการซื้อกัญชา และสินค้าเปลี่ยนบ่อย ทักมาสอบถามได้ว่าวันนี้มีอะไรบ้าง",
+medNote:"เครื่องดื่มผสมกัญชาให้บริการที่ร้านเท่านั้น สำหรับผู้มีอายุ 20 ปีขึ้นไปที่มีใบสั่งแพทย์ สอบถามราคาที่ร้าน",
+rxH:"ใบสั่งแพทย์และบัตรสมาชิก",rxP:"กฎหมายไทยกำหนดให้ต้องมีใบสั่งแพทย์เมื่อซื้อกัญชา และต้องมีอายุ 20 ปีขึ้นไป เราช่วยจัดการให้ที่ร้านได้ ใช้เวลาเพียงประมาณ 10 นาที",
+s1h:"แจ้งพนักงาน",s1p:"บอกทีมงานว่าต้องการใบสั่งแพทย์ และนำบัตรที่มีรูปถ่ายซึ่งแสดงว่าคุณอายุ 20 ปีขึ้นไปมาด้วย",
+s2h:"ปรึกษาสั้น ๆ",s2p:"ปรึกษาสั้น ๆ ที่ร้าน ทั้งหมดใช้เวลาประมาณ 10 นาที",
+s3h:"ใบสั่งแพทย์ 30 วัน",s3p:"ใบสั่งแพทย์มีอายุ 30 วัน ครอบคลุมดอกกัญชาไม่เกิน 30 กรัมในช่วงเวลานั้น สอบถามเรื่องบัตรสมาชิกสำหรับลูกค้าประจำได้",
+b1:"ใบสั่งแพทย์ 30 วัน",inHouse:"ทำเองในร้าน",oH:"ทักเราเพื่อสั่ง",oP:"ส่งข้อความหาเราทาง WhatsApp หรือ LINE เพื่อสั่งเครื่องดื่ม สอบถามสินค้าที่มีวันนี้ หรือสอบถามสินค้าแก้ว",oNote:"กัญชาจำหน่ายที่ร้านเท่านั้น และต้องมีใบสั่งแพทย์ เราไม่รับสั่งซื้อกัญชาทางข้อความ",kyH:"เรือคายัคและดำน้ำตื้นที่หาดบางปอ",kyP:"ร้านเราอยู่ติดชายหาด พายคายัคบนน้ำทะเลสงบยามเช้า หรือพายชมพระอาทิตย์ตก และยืมอุปกรณ์ดำน้ำตื้นไปสำรวจท้องทะเล",ky1:"เช่าเรือคายัค",ky1s:"ต่อชั่วโมง ให้บริการตลอดวัน",ky2:"อุปกรณ์ดำน้ำตื้น",free:"ฟรี",ky2s:"สำหรับลูกค้าของเรา",kyB:"ทักร้านเพื่อจอง",brH:"สิ่งที่ต้องเตรียมมา",br1:"หนังสือเดินทางหรือบัตรประชาชน ที่แสดงว่าคุณอายุ 20 ปีขึ้นไป",br2:"รายการยาหรืออาหารเสริมที่คุณใช้อยู่",br3:"ประวัติการรักษาหรือใบรับรองแพทย์เกี่ยวกับอาการของคุณ (ถ้ามี)",br4:"ใบสั่งแพทย์ไทยใบเดิม หากต้องการต่ออายุ",cdH:"อาการที่ได้รับการรับรอง",cdP:"ตามกฎของไทยในปัจจุบัน สามารถสั่งจ่ายดอกกัญชาสำหรับอาการเหล่านี้:",cd1:"นอนไม่หลับหรือมีปัญหาการนอน",cd2:"อาการปวดเรื้อรัง รวมถึงปวดหลัง ปวดกล้ามเนื้อ และปวดข้อ",cd3:"ไมเกรนและอาการปวดศีรษะ",cd4:"ความเครียดและความวิตกกังวล",cd5:"เบื่ออาหาร",cdNote:"ผู้ประกอบวิชาชีพจะเป็นผู้ตัดสินใจหลังการปรึกษา และไม่รับประกันว่าจะได้รับใบสั่งแพทย์ ไม่รับใบสั่งแพทย์และบัตรการแพทย์จากต่างประเทศ",b4:"ดอกกัญชาตลอด 30 วัน",kH:"ควรรู้: กฎหมายกัญชาในประเทศไทย",kP:"เราอยากให้ทุกคนพักผ่อนบนเกาะสมุยได้อย่างสบายใจ นี่คือสรุปกฎที่ควรรู้แบบเข้าใจง่าย",k1h:"ใบสั่งแพทย์ครอบคลุม 30 กรัม ใน 30 วัน",k1p:"ใบสั่งแพทย์หนึ่งใบครอบคลุมดอกกัญชาไม่เกิน 30 กรัม ภายใน 30 วัน ใบสั่งแพทย์และบัตรการแพทย์จากต่างประเทศใช้ในประเทศไทยไม่ได้",k2h:"ห้ามสูบในที่สาธารณะ",k2p:"การสูบกัญชาในที่สาธารณะ เช่น ชายหาด ถนน สวนสาธารณะ และร้านอาหาร ถือเป็นเหตุรำคาญ แม้จะมีใบสั่งแพทย์ โทษปรับสูงสุด 25,000 บาท และจำคุกไม่เกิน 3 เดือน เชิญพักผ่อนที่เลานจ์ของเรา หรือใช้ในสถานที่ส่วนตัว",k3h:"พกใบสั่งแพทย์ติดตัว",k3p:"พกใบสั่งแพทย์ทุกครั้งที่พกกัญชา และเก็บไว้ในถุงหรือบรรจุภัณฑ์เดิม พกเฉพาะปริมาณที่ใบสั่งแพทย์ครอบคลุม",k4h:"ห้ามนำออกนอกประเทศไทย",k4p:"การนำกัญชาออกนอกประเทศถือเป็นการลักลอบนำออก มีโทษหนักรวมถึงจำคุก และหลายประเทศห้ามนำเข้า โปรดใช้ให้หมดหรือทิ้งไว้ก่อนเดินทาง",k5h:"ผู้ที่ซื้อไม่ได้",k5p:"ไม่จำหน่ายกัญชาให้ผู้มีอายุต่ำกว่า 20 ปี นักเรียนนักศึกษา สตรีมีครรภ์ หรือสตรีให้นมบุตร",k6h:"ห้ามบุหรี่ไฟฟ้า ห้ามขับขี่",k6p:"บุหรี่ไฟฟ้าและพอตผิดกฎหมายในประเทศไทย รวมถึงแบบที่มี THC ห้ามขับรถหรือขี่มอเตอร์ไซค์หลังใช้กัญชา",kNote:"ข้อมูลนี้เป็นแนวทางทั่วไป ไม่ใช่คำแนะนำทางกฎหมาย กฎเกี่ยวกับกัญชาในไทยเปลี่ยนบ่อย หากไม่แน่ใจสอบถามพนักงานได้",min:"นาที",b2:"ตั้งแต่เริ่มจนเสร็จ",b3:"ต้องแสดงบัตร",
+rxSmall:"โปรโมชันใบสั่งแพทย์อาจเปลี่ยนแปลง สอบถามรายละเอียดกับพนักงาน",rxB:"สอบถามทาง WhatsApp",rxL:"ทักเราทาง LINE",
+gH:"ร้านแก้ว",gP:"ทิปแก้ว เคส และอุปกรณ์ บางส่วนเป็นงานทำมือจากศิลปินแก้วบนเกาะสมุย",
+galH:"แกลเลอรี",galP:"บรรยากาศภายใน The Loud Lounge",fAll:"ทั้งหมด",b1f:"ซื้อครบ ฿1,500 รับใบสั่งยาฟรี",revH:"เสียงจากลูกค้า",revP:"รีวิวจากลูกค้าของเราบน Google Maps",revB1:"อ่านรีวิวบน Google",revB2:"เขียนรีวิวให้เรา",revSrc:"รีวิวจาก Google",fBeach:"เลานจ์และชายหาด",kbT:"เช่าเรือคายัค",tNic:"นิโคติน",stLow:"ใกล้หมด",stOk:"มีสินค้า",stNote:"เช็กสต็อกจากระบบหน้าร้าน",addA:"เพิ่มในออเดอร์",kyAdd:"เพิ่ม 1 ชั่วโมงในออเดอร์",bView:"ดูออเดอร์ของฉัน",bH:"ออเดอร์ของคุณ",bTot:"รวม",bName:"ชื่อของคุณ",bWhen:"เวลา",bWhere:"รับที่ไหน",bW1:"รับที่บาร์",bW2:"มาส่งที่โต๊ะหรือเตียงชายหาด",bNote:"หมายเหตุ",bSendWA:"ส่งออเดอร์ทาง WhatsApp",bSendLN:"คัดลอกออเดอร์และเปิด LINE",bFine:"เราจะตอบกลับเพื่อยืนยันออเดอร์ ชำระเงินที่บาร์เมื่อรับสินค้า ไม่สามารถสั่งกัญชาออนไลน์ได้ กรุณามาที่ร้าน",bClr:"ล้างออเดอร์",less:"ลดหนึ่ง",more:"เพิ่มหนึ่ง",copied:"คัดลอกออเดอร์แล้ว วางในแชท LINE ของเราได้เลย",copyFail:"คัดลอกไม่ได้ กรุณาส่งออเดอร์ทาง WhatsApp",hTob:"ยาเส้น",hSnus:"สนูสและถุงนิโคติน",snusNote:"ราคาต่อตลับ",nicNote:"ผลิตภัณฑ์นิโคตินจำหน่ายที่ร้านเท่านั้น สำหรับผู้ที่มีอายุ 20 ปีขึ้นไป นิโคตินทำให้เสพติด",gSunD:"เครื่องดื่มยามพระอาทิตย์ตก",gChill:"มุมชิลริมหาด",gSail:"เรือใบผ่านหาดบางปอ",gPreV:"พรีโรล",gSunS:"พระอาทิตย์ตกจากเลานจ์",gTrio:"มัทฉะ มอคค่า และชาไทยเย็น",gMocha:"มอคค่าเย็นริมหาด",gFire:"กองไฟริมหาด",gKayP:"พายเรือออกไปยามเย็น",gRosin:"ไลฟ์โรซิน",gBarV:"ที่บาร์",gCupS:"กาแฟกลับบ้าน",gFeet:"พักผ่อนที่หาดบางปอ",gRig:"งานแก้วยามเย็น",gCofT:"กาแฟริมหาด",gIced:"กาแฟเย็นริมทะเล",gCupB:"กาแฟวิวทะเล",kbS:"ต่อชั่วโมง · จองทาง WhatsApp",gKayM:"พายคายัคยามเช้าที่บางปอ",gClear:"น้ำใสที่บางปอ",gView:"วิวจากเลานจ์",gMorn:"เช้าที่บางปอ",gBoat:"เรือหางยาว",gBuff:"ควายที่หาดบางปอ",gKayV:"พายคายัคยามพระอาทิตย์ตก",gSwim:"ว่ายน้ำหน้าร้าน",gPalm:"ต้นมะพร้าวของเรายามเย็น",gLounge:"ภายในเลานจ์",gKayak2:"พายคายัคยามพระอาทิตย์ตก",fDrinks:"เครื่องดื่ม",fFlower:"ดอกกัญชา",fGlass:"งานแก้ว",close:"ปิด",gBeach:"หาดบางปอ",gKayak:"พายเรือคายัคยามเย็น",gBar:"กาแฟและเครื่องดื่มที่บาร์",gSea:"เครื่องดื่มริมทะเล",gJar:"เครื่องดื่มและโหลของร้าน",gPre:"พรีโรล ทำเองในร้าน",gCones:"มวนพรีโรล",gTips:"จี้แก้วแพ็กเกอร์",gEdib:"ไซรัปและบราวนี่",gBud:"ดอกกัญชาไทย",gBeachV:"หาดบางปอ",gSun:"พระอาทิตย์ตกที่บางปอ",gGlassV:"งานแก้วท้องถิ่น",gCase:"คอลเลกชันงานแก้วของเรา",gPend:"จี้แก้ว",gTipK:"ชุดทิปแก้ว",gWig:"งานแก้วลายวิกแว็ก",gBurn:"ทิปแก้วกับโจ๊นท์",gTipB:"จี้แก้ว",
+vH:"ติดต่อเรา",vMap:"ค้นหาเราบน Google Maps เพื่อดูเส้นทาง รูปภาพ และรีวิว",vMapB:"เปิดใน Google Maps",vContact:"ติดต่อและเวลาเปิด",
+vHours:"เวลาเปิดทำการ",hMT:"จันทร์ – อังคาร",hWS:"พุธ – อาทิตย์",vLine:"เพิ่มเพื่อนใน LINE",vPhone:"โทรศัพท์",
+fP:"ผ่อนคลายที่ The Loud Lounge ร้านจำหน่ายกัญชาทางการแพทย์และร้านกัญชาชั้นนำบนหาดบางปอ เกาะสมุย ประเทศไทย เรามีกัญชาคราฟต์คุณภาพสูง ดอกกัญชาทางการแพทย์ กัญชาเกรดพรีเมียม กัญชาออร์แกนิกปลูกในท้องถิ่น พรีโรล และอื่น ๆ ทีมงานของเราช่วยคุณเลือกกัญชาที่เหมาะกับการผ่อนคลาย ความคิดสร้างสรรค์ การบรรเทาอาการปวด และช่วยการนอนหลับ มีบริการออกใบสั่งแพทย์ที่ร้าน นั่งชิลในเลานจ์ริมหาดของเรา หรือซื้อกลับบ้านก็ได้ เรายังมีเรือคายัคให้เช่า ดำน้ำตื้น กาแฟสด ผลไม้ปั่น โปรตีนเชค และมิลค์เชค มีจำหน่าย ZYN, VELO และสนูสนิโคติน กัญชาดี เครื่องดื่มดี บรรยากาศริมหาด แวะมานั่งชิลและมาทักทายกันที่ The Loud Lounge 💚😶‍🌫️",vPlace:"หาดบางปอ เกาะสมุย",fPages:"หน้า",fContact:"ติดต่อ",
+legal:"สำหรับผู้มีอายุ 20 ปีขึ้นไปเท่านั้น ต้องมีใบสั่งแพทย์ในการซื้อกัญชาในประเทศไทย ไม่มีการขายหรือจัดส่งกัญชาทางออนไลน์ โปรดใช้อย่างรับผิดชอบและห้ามขับขี่หลังใช้",
+gateH:"คุณอายุ 20 ปีขึ้นไปหรือไม่?",gateP:"เว็บไซต์นี้มีข้อมูลเกี่ยวกับกัญชา สำหรับผู้มีอายุ 20 ปีขึ้นไปเท่านั้น",gYes:"ใช่ ฉันอายุ 20+",gNo:"ไม่ใช่",gMsg:"ขออภัย คุณต้องมีอายุ 20 ปีขึ้นไปจึงจะเข้าชมเว็บไซต์นี้ได้",
+// data headings
+hDrinks:"เครื่องดื่ม",hCoffee:"กาแฟ/ชา",hMilk:"มิลค์เชค",hProt:"โปรตีนเชค",hIce:"ไอศกรีม",hFresh:"ดอกใหม่",hFlower:"ดอก",hHash:"แฮช",hPre:"พรีโรล",hEd:"ขนมและไซรัป",hMed:"เชคผสมกัญชา",hCock:"ค็อกเทลกัญชา",hRip:"Riptip",hLocal:"แก้วทำบนเกาะสมุย",
+hot:"ร้อน",iced:"เย็น",oat:"เพิ่มนมโอ๊ต ฿10",protNote:"ทุกแก้วมีเวย์โปรตีน 1 สกู๊ป กล้วย 1 ลูก เนยถั่ว 1 ช้อนโต๊ะ นม 250 มล. (530 กิโลแคลอรี คาร์บ 48 ก. ไขมัน 20 ก. โปรตีน 38 ก.) เพิ่มข้าวโอ๊ต ฿20 / โปรตีน ฿80 / กล้วย ฿20",iceNote:"เลือกช็อกโกแลต สตรอว์เบอร์รี วานิลลา ราดซอสช็อกโกแลตฟัดจ์ เพิ่มท็อปปิ้ง ฿30 โอรีโอ บิสคอฟ M&M",
+sold:"หมด",medShNote:"โดสแฮชโรซิน 35 มก. เพิ่มโดสได้ที่ร้าน",cockNote:"โดสโรซินไซรัป 50 มก. เพิ่มโดสได้ที่ร้าน",pc1:"1 ชิ้น",pc3:"3 ชิ้น",deal:"สุ่ม 3 ทิป + เคส",
+cap1:"มาสคอตของเรา",cap2:"The Loud Lounge"}
+,de:{"tDrinks": "Getränke", "tGl": "Glas", "glMore": "Zum ganzen Glas-Shop","tSn": "Snacks", "hBisc": "Kekse", "hChoc": "Schokolade", "hCans": "Kalte Getränke", "a_Slow burn": "Langsam abbrennend", "a_500ml": "500 ml", "a_1.5 litre": "1,5 Liter", "a_Chocolate malt milk": "Schoko-Malzmilch","tAcc": "Zubehör", "hPap": "Papers und Cones", "hTipF": "Tips und Filter", "hGear": "Grinder, Feuerzeuge und mehr", "a_Papers + tips": "Papers + Tips", "a_Activated carbon filters": "Aktivkohlefilter", "a_Empty replacement": "Leere Ersatzdose","gGK": "Green Karma Glas-Hash-Tips","gPack": "Glas-Stopfer als Anhänger","bKy": "Kajaks gibt es nur zum Abholen an der Lounge, daher ist für diese Bestellung keine Lieferung möglich.","bHow": "Abholen oder Lieferung", "bW3": "Lieferung", "bAd": "Lieferadresse", "bAdH": "Hotel, Villa oder Adresse und Zimmernummer", "bDelN": "Wir liefern nur Getränke und Glas. Uhrzeit und eventuelle Liefergebühr bestätigen wir in unserer Antwort. Du kannst uns auch deinen Standort über WhatsApp schicken.","pfLen": "Wie lange hast du diese Beschwerden schon?", "pfL1": "Weniger als 3 Monate", "pfL2": "3 bis 6 Monate", "pfL3": "6 bis 12 Monate", "pfL4": "Länger als ein Jahr", "pfLenTip": "Deine Beschwerden müssen länger als 3 Monate bestehen, damit du ein Rezept bekommen kannst.", "pfLenW": "Leider können wir nur bei Beschwerden verschreiben, die länger als 3 Monate bestehen.","gKit": "Handgemachtes Glasspitzen-Set", "gJay": "Jay Micro Case", "gRip": "Riptip Glasspitze", "gXXL": "Riptip XXL", "gFumed": "Handgemachte Glasspitzen, fumed","pfGo": "Formular vor dem Besuch ausfüllen", "pfH": "Rezept-Formular", "pfP": "Spar dir Zeit im Laden: Füll das hier aus und schick es uns über WhatsApp. Dein Rezept wird nach einem kurzen Gespräch mit unserem Arzt im Laden ausgestellt.", "pfS1": "Über dich", "pfS2": "Gesundheit", "pfS3": "Bestätigen und senden", "pfName": "Vollständiger Name", "pfNameH": "Wie in deinem Pass oder Ausweis", "pfDob": "Geburtsdatum", "pfNat": "Staatsangehörigkeit", "pfId": "Pass- oder Ausweisnummer", "pfPhone": "Telefon- oder WhatsApp-Nummer", "pfOpt": "(optional)", "pfCond": "Wofür möchtest du ein Rezept?", "pfMeds": "Medikamente oder Nahrungsergänzungsmittel, die du nimmst", "pfAll": "Allergien oder andere Erkrankungen", "pfUsed": "Hast du schon einmal Cannabis konsumiert?", "pfYes": "Ja", "pfNoA": "Nein", "pfPreg": "Bist du schwanger oder stillst du?", "pfPregW": "Leider kann Cannabis in der Schwangerschaft oder Stillzeit nicht verschrieben werden.", "pfVisit": "Wann möchtest du vorbeikommen?", "pfVisitH": "Zum Beispiel: heute um 16 Uhr", "pfK1": "Ich bin 20 oder älter", "pfK2": "Meine Angaben sind wahr", "pfK3": "Ich verstehe, dass der Arzt nach dem Gespräch entscheidet und ein Rezept nicht garantiert ist", "pfK4": "Ich bin einverstanden, dass The Loud Lounge diese Angaben nur für mein Rezept verwendet", "pfSign": "Gib zur Bestätigung deinen vollständigen Namen ein", "pfPriv": "Dieses Formular wird nicht auf unserer Website gespeichert. Es geht direkt von deinem Handy an unser WhatsApp oder LINE. Denk daran, deinen Pass mitzubringen.", "pfBack": "← Zurück", "pfNext": "Weiter →", "pfSend": "Über WhatsApp senden", "pfLine": "Kopieren und LINE öffnen", "pfReq": "Bitte fülle die Pflichtfelder aus.", "pfAge": "Für ein Rezept musst du mindestens 20 sein.", "pfConf": "Bitte setz alle Häkchen und gib zur Bestätigung deinen Namen ein.", "pfCopied": "Formular kopiert. Füge es in unseren LINE-Chat ein.","stLow": "Fast ausverkauft", "stOk": "Vorrätig", "addA": "Zur Bestellung hinzufügen", "sold": "Ausverkauft", "stNote": "Bestand laut unserer Kasse", "hot": "Heiß", "iced": "Eiskalt", "pc1": "1 Stk.", "pc3": "3 Stk.", "deal": "3 zufällige Tips + Jay Case", "revSrc": "Google-Bewertung", "less": "Eins weniger", "more": "Eins mehr", "copied": "Bestellung kopiert. Füge sie in unseren LINE-Chat ein.", "copyFail": "Kopieren hat nicht geklappt. Bitte sende deine Bestellung über WhatsApp.", "hDrinks": "Getränke", "hCoffee": "Kaffee / Tee", "hMilk": "Milchshakes", "hProt": "Proteinshakes", "hIce": "Eis", "hFresh": "Frisch eingetroffen", "hFlower": "Blüten", "hHash": "Hasch", "hPre": "Pre-Rolls", "hEd": "Edibles", "hMed": "Cannabis-Shakes", "hCock": "Cannabis-Cocktails", "hTob": "Drehtabak", "hSnus": "Snus und Nikotinbeutel", "hRip": "Riptip", "hLocal": "Glas aus Koh Samui", "oat": "Hafermilch ฿10 extra", "protNote": "Alle mit 1 Messlöffel Whey-Protein, 1 Banane, 1 EL Erdnussbutter und 250 ml Milch (530 kcal, 48 g Kohlenhydrate, 20 g Fett, 38 g Protein). Haferflocken ฿20, extra Protein ฿80, Banane ฿20.", "iceNote": "Schokolade, Erdbeere oder Vanille, mit Schokoladen-Fudge-Soße. Toppings für ฿30: Oreo, Biscoff, M&M.", "inHouse": "Hausgemacht", "medShNote": "35 mg Hash-Rosin pro Portion. Zusätzliche Dosen im Laden erhältlich.", "cockNote": "50 mg Rosin-Sirup pro Portion. Zusätzliche Dosen im Laden erhältlich.", "snusNote": "Preis pro Dose.", "gSunD": "Drinks bei Sonnenuntergang", "gChill": "Chill-Ecke am Strand", "gSail": "Segelboot vor Bang Po", "gPreV": "Pre-Rolls", "gFire": "Lagerfeuer am Strand", "gKayP": "Paddeln in den Sonnenuntergang", "gRosin": "Live Rosin", "gBarV": "An der Bar", "gKayM": "Kajak bei Sonnenaufgang in Bang Po", "gClear": "Klares Wasser in Bang Po", "gView": "Der Blick aus der Lounge", "gMorn": "Morgen in Bang Po", "gBoat": "Longtail-Boot", "gBuff": "Wasserbüffel am Bang Po Beach", "gKayV": "Kajakfahren bei Sonnenuntergang", "gSwim": "Schwimmen vor dem Strand", "gBeachV": "Bang Po Beach", "gSun": "Sonnenuntergang in Bang Po", "gBud": "Thailändische Blüten", "gBurn": "Glas-Tip und Joint", "gTipB": "Glas-Anhänger", "gGlassV": "Lokales Glas", "gPalm": "Unsere Palme bei Sonnenuntergang", "gSunS": "Sonnenuntergang von der Lounge aus", "gTrio": "Eis-Matcha, Mokka und Thai-Tee", "gLounge": "In der Lounge", "gCupS": "Kaffee zum Mitnehmen", "gFeet": "Entspannen in Bang Po", "gRig": "Glas-Rig bei Sonnenuntergang", "gCofT": "Kaffee am Strand", "gKayak2": "Kajakfahren bei Sonnenuntergang", "gBeach": "Bang Po Beach", "gTips": "Glas-Anhänger-Stopfer", "gBar": "Kaffee und Drinks an der Bar", "gCase": "Unsere Glas-Kollektion", "gPre": "Pre-Rolls, hausgemacht", "gSea": "Drinks am Meer", "gKayak": "Kajakfahren in der Dämmerung", "gPend": "Glas-Anhänger", "gJar": "Drinks und ein Loud-Lounge-Glas", "gIced": "Eiskaffee am Meer", "gMocha": "Eis-Mokka am Strand", "gCupB": "Kaffee mit Meerblick", "gTipK": "Glas-Tip-Set", "gCones": "Pre-Rolls drehen", "gWig": "Wig-Wag-Glas", "navMenu": "Menü", "nHome": "Start", "nMenu": "Speisekarte", "nRx": "Rezepte", "nGlass": "Glas-Shop", "nGal": "Galerie", "nVisit": "Besuch uns", "heroH": "Kräuter-Dispensary am Strand!\nKoh Samui, Thailand", "heroP": "Thailändische Cannabisblüten von den besten Growern auf Samui und aus der Umgebung. Nimm Platz, bestell einen Shake oder Kaffee und frag unser Team nach den Sorten des Tages.", "heroB1": "Zur Speisekarte", "heroB2": "Auf WhatsApp schreiben", "tk1": "Thailändische Blüten von Samui-Growern", "tk2": "Glas aus Koh Samui", "tk3": "Rezept in 10 Minuten", "tk4": "Erst ab 20", "f1h": "Die Lounge", "f1p": "Kaffee, Thai-Tee, Fruchtshakes, Milchshakes, Proteinshakes und Eis. Ein entspannter Ort zum Sitzen, Plaudern und Zeitlassen.", "f1a": "Getränkekarte", "f2h": "Frische Blüten", "f2p": "Frische Thai-Blüten von lokalen Growern, dazu Pre-Rolls. Die Sorten wechseln oft, frag einfach unser Team, was heute da ist.", "f2a": "Sorten von heute", "f3h": "Glas-Shop", "f3p": "Glas-Tips, Tip-Sets, Etuis und Joint-Stopfer, darunter Stücke, die Glaskünstler hier auf Koh Samui von Hand fertigen.", "f3a": "Glas ansehen", "lawH": "Für den Kauf von Cannabis brauchst du ein Rezept", "lawP": "Nach thailändischem Recht ist für den Kauf von Cannabis jetzt ein Rezept nötig. Wir können dir im Laden ein 30-Tage-Rezept besorgen. Das dauert nur etwa 10 Minuten. Mitgliedskarten gibt es auch.", "lawB": "So funktioniert das Rezept", "kyH": "Kajaks und Schnorcheln am Bang Po Beach", "kyP": "Wir liegen direkt am Strand. Fahr mit dem Kajak aufs ruhige Morgenwasser oder paddle in den Sonnenuntergang, und leih dir eine Schnorchelausrüstung, um das Meer zu erkunden.", "ky1": "Kajakverleih", "ky1s": "pro Stunde, den ganzen Tag", "ky2": "Schnorchelausrüstung", "free": "Gratis", "ky2s": "für unsere Gäste", "kyB": "Zum Buchen schreib dem Shop", "kyAdd": "1 Stunde zur Bestellung hinzufügen", "kbT": "Kajakverleih", "kbS": "pro Stunde · über WhatsApp buchen", "revH": "Das sagen unsere Gäste", "revP": "Bewertungen unserer Gäste auf Google Maps.", "revB1": "Unsere Google-Bewertungen lesen", "revB2": "Bewertung schreiben", "mH": "Speisekarte", "tDrinks": "Getränke", "tCan": "Cannabis", "tMed": "Cannabis-Drinks", "tNic": "Nikotin", "canNote": "Preise und Angebote nur im Laden. Für den Kauf von Cannabis brauchst du ein gültiges Rezept. Der Bestand wechselt oft, schreib uns also, was heute da ist.", "medNote": "Cannabis-Drinks enthalten Cannabis und werden nur im Laden serviert, an Gäste ab 20 mit Rezept. Preise im Laden.", "nicNote": "Nikotinprodukte gibt es nur im Laden, für Erwachsene ab 20. Nikotin macht abhängig.", "oH": "Schreib uns zum Bestellen", "oP": "Schreib uns auf WhatsApp oder LINE, um Getränke zu bestellen, nach dem heutigen Bestand zu fragen oder nach Glasstücken zu sehen.", "oNote": "Cannabis gibt es nur im Laden mit gültigem Rezept. Cannabis-Bestellungen per Nachricht nehmen wir nicht an.", "rxH": "Rezepte und Mitgliedskarten", "rxP": "Nach thailändischem Recht ist für den Kauf von Cannabis jetzt ein Rezept nötig. Du musst mindestens 20 sein. Wir erledigen das im Laden in nur etwa 10 Minuten.", "s1h": "Frag unser Team", "s1p": "Sag dem Team, dass du ein Rezept möchtest. Bring einen Lichtbildausweis mit, der zeigt, dass du mindestens 20 bist.", "s2h": "Kurzes Gespräch", "s2p": "Ein kurzes Beratungsgespräch im Laden. Das Ganze dauert nur etwa 10 Minuten.", "s3h": "30-Tage-Rezept", "s3p": "Dein Rezept gilt 30 Tage und deckt in dieser Zeit bis zu 30 Gramm Cannabisblüten ab. Frag nach einer Mitgliedskarte für wiederholte Besuche.", "brH": "Was du mitbringen solltest", "br1": "Deinen Reisepass oder thailändischen Ausweis, der zeigt, dass du mindestens 20 bist", "br2": "Eine Liste deiner Medikamente oder Nahrungsergänzungsmittel", "br3": "Arztberichte oder ärztliche Atteste zu deiner Erkrankung, falls vorhanden", "br4": "Dein aktuelles thailändisches Rezept, wenn du verlängerst", "cdH": "Anerkannte Beschwerden", "cdP": "Nach den aktuellen thailändischen Regeln können Cannabisblüten bei diesen Beschwerden verschrieben werden:", "cd1": "Schlaflosigkeit oder Schlafprobleme", "cd2": "Chronische Schmerzen, auch Rücken-, Muskel- und Gelenkschmerzen", "cd3": "Migräne und Kopfschmerzen", "cd4": "Stress und Angst", "cd5": "Appetitlosigkeit", "cdNote": "Die endgültige Entscheidung trifft der Arzt nach dem Gespräch, ein Rezept ist nicht garantiert. Ausländische Rezepte und Cannabis-Ausweise werden nicht anerkannt.", "b1": "30-Tage-Rezept", "b1f": "Ab ฿1.500 Einkauf ist das Rezept gratis", "b4": "Blüten in 30 Tagen", "min": "Min.", "b2": "von Anfang bis Ende", "b3": "Ausweis erforderlich", "kH": "Gut zu wissen: die Regeln in Thailand", "kP": "Wir möchten, dass alle Gäste eine entspannte, sorgenfreie Zeit auf Samui haben. Hier ein kurzer, freundlicher Überblick über die aktuellen Regeln.", "k1h": "Dein Rezept gilt für 30 g in 30 Tagen", "k1p": "Ein Rezept deckt bis zu 30 Gramm Cannabisblüten über 30 Tage ab. Ausländische Rezepte und Cannabis-Ausweise gelten in Thailand nicht.", "k2h": "Kein Rauchen in der Öffentlichkeit", "k2p": "Cannabis an öffentlichen Orten wie Stränden, Straßen, Parks und Restaurants zu rauchen gilt als öffentliches Ärgernis, auch mit Rezept. Es drohen Geldstrafen bis ฿25.000 und bis zu 3 Monate Haft. Entspann dich gern in unserer Lounge oder an einem privaten Ort.", "k3h": "Trag dein Rezept bei dir", "k3p": "Hab dein Rezept immer dabei, wenn du Cannabis mitführst, und lass es in der Tüte oder Verpackung, in der du es bekommen hast. Führ nur so viel mit, wie dein Rezept abdeckt.", "k4h": "Nicht aus Thailand mitnehmen", "k4p": "Cannabis außer Landes zu bringen gilt als Schmuggel und wird hart bestraft, auch mit Haft. Die meisten Länder verbieten auch die Einfuhr. Bitte verbrauch es oder lass es hier, bevor du fliegst.", "k5h": "Wer nicht kaufen darf", "k5p": "Cannabis wird nicht an Personen unter 20, an Schüler und Studierende sowie an Schwangere oder Stillende verkauft.", "k6h": "Keine Vapes, nicht fahren", "k6p": "Vapes und E-Zigaretten sind in Thailand verboten, auch THC-Vapes. Fahr nach dem Konsum von Cannabis niemals Auto oder Roller.", "kNote": "Dies ist eine allgemeine Orientierung, keine Rechtsberatung. Die thailändischen Cannabis-Regeln ändern sich oft. Frag unser Team, wenn du unsicher bist.", "rxSmall": "Rezept-Angebote ändern sich von Zeit zu Zeit. Frag unser Team nach den Details.", "rxB": "Frag uns auf WhatsApp", "rxL": "Schreib uns auf LINE", "gH": "Glas-Shop", "gP": "Glas-Tips, Etuis und Zubehör. Ein Teil unseres Sortiments wird von Glaskünstlern hier auf Koh Samui von Hand gefertigt.", "galH": "Galerie", "galP": "Ein Blick in The Loud Lounge.", "fAll": "Alle", "fBeach": "Lounge & Strand", "fDrinks": "Getränke", "fFlower": "Blüten", "fGlass": "Glas", "close": "Schließen", "vH": "Besuch uns", "vPlace": "Bang Po Beach, Koh Samui", "vMap": "Auf Google Maps findest du Wegbeschreibung, Fotos und Bewertungen.", "vMapB": "In Google Maps öffnen", "vContact": "Kontakt und Öffnungszeiten", "vHours": "Öffnungszeiten", "hMT": "Montag – Dienstag", "hWS": "Mittwoch – Sonntag", "vLine": "Füg uns auf LINE hinzu", "vPhone": "Telefon", "fP": "Entspann dich in The Loud Lounge, einer erstklassigen Apotheke für medizinisches Cannabis und einem Cannabis-Shop am Bang Po Beach, Koh Samui, Thailand. Wir bieten hochwertiges Craft-Cannabis, medizinische Cannabisblüten, Top-Shelf-Weed, lokal und biologisch angebautes Cannabis, Pre-Rolls und mehr. Unser Team hilft dir, das richtige Cannabis für Entspannung, Kreativität, Schmerzlinderung und besseren Schlaf zu finden. Rezepte gibt es im Laden. Genieß unsere Cannabis-Lounge direkt am Strand oder nimm es mit. Außerdem gibt es Kajakverleih, Schnorcheln, frischen Kaffee, Fruchtshakes, Proteinshakes und Milchshakes. Dazu ZYN, VELO und Nikotin-Snus. Gutes Weed, gute Drinks, Strand-Vibes. Komm vorbei, chill und sag „high“ in The Loud Lounge. 💚😶‍🌫️", "fPages": "Seiten", "fContact": "Kontakt", "legal": "Nur für Erwachsene ab 20. Für den Kauf von Cannabis in Thailand ist ein gültiges Rezept erforderlich. Cannabis wird nicht online verkauft oder geliefert. Bitte konsumiere verantwortungsvoll und fahr nach dem Konsum niemals.", "bView": "Meine Bestellung", "bH": "Deine Bestellung", "bTot": "Gesamt", "bName": "Dein Name", "bWhen": "Uhrzeit", "bWhere": "Wo", "bW1": "Abholung an der Bar", "bW2": "An meinen Tisch oder meine Liege bringen", "bNote": "Notiz", "bSendWA": "Bestellung über WhatsApp senden", "bSendLN": "Bestellung kopieren und LINE öffnen", "bFine": "Wir antworten, um deine Bestellung zu bestätigen. Bezahlt wird an der Bar bei Abholung. Cannabis kann nicht online bestellt werden: Bitte komm in den Laden.", "bClr": "Bestellung leeren", "gateH": "Bist du 20 oder älter?", "gateP": "Diese Website enthält Informationen über Cannabis und ist nur für Erwachsene ab 20 Jahren.", "gYes": "Ja, ich bin 20+", "gNo": "Nein", "gMsg": "Leider musst du mindestens 20 sein, um diese Website zu besuchen."},
+fr:{"tDrinks": "Boissons", "tGl": "Verre", "glMore": "Voir toute la boutique verre","tSn": "Snacks", "hBisc": "Biscuits", "hChoc": "Chocolat", "hCans": "Boissons fraîches", "a_Slow burn": "Combustion lente", "a_500ml": "50 cl", "a_1.5 litre": "1,5 litre", "a_Chocolate malt milk": "Lait malté au chocolat","tAcc": "Accessoires", "hPap": "Feuilles et cônes", "hTipF": "Embouts et filtres", "hGear": "Grinders, briquets et plus", "a_Papers + tips": "Feuilles + embouts", "a_Activated carbon filters": "Filtres à charbon actif", "a_Empty replacement": "Recharge vide","gGK": "Embouts en verre Green Karma","gPack": "Tasseur en verre pendentif","bKy": "Les kayaks sont à récupérer au lounge uniquement, la livraison n'est donc pas possible pour cette commande.","bHow": "Retrait ou livraison", "bW3": "Livraison", "bAd": "Adresse de livraison", "bAdH": "Hôtel, villa ou adresse et numéro de chambre", "bDelN": "Livraison des boissons et du verre uniquement. Nous confirmons l'heure et les éventuels frais de livraison dans notre réponse. Vous pouvez aussi nous envoyer votre position sur WhatsApp.","pfLen": "Depuis combien de temps avez-vous ce problème ?", "pfL1": "Moins de 3 mois", "pfL2": "3 à 6 mois", "pfL3": "6 à 12 mois", "pfL4": "Plus d'un an", "pfLenTip": "Votre problème doit durer depuis plus de 3 mois pour obtenir une ordonnance.", "pfLenW": "Désolé, nous ne pouvons prescrire que pour un problème qui dure depuis plus de 3 mois.","gKit": "Coffret d'embouts en verre faits main", "gJay": "Étui Jay micro case", "gRip": "Embout en verre Riptip", "gXXL": "Riptip XXL", "gFumed": "Embouts en verre fumé faits main","pfGo": "Remplir le formulaire avant de venir", "pfH": "Formulaire d'ordonnance", "pfP": "Gagnez du temps en boutique : remplissez ce formulaire et envoyez-le-nous sur WhatsApp. Votre ordonnance est délivrée en boutique après une courte consultation avec notre praticien.", "pfS1": "Vous", "pfS2": "Santé", "pfS3": "Confirmer et envoyer", "pfName": "Nom complet", "pfNameH": "Comme sur votre passeport ou pièce d'identité", "pfDob": "Date de naissance", "pfNat": "Nationalité", "pfId": "Numéro de passeport ou d'identité", "pfPhone": "Téléphone ou WhatsApp", "pfOpt": "(facultatif)", "pfCond": "Pour quoi souhaitez-vous une ordonnance ?", "pfMeds": "Médicaments ou compléments que vous prenez", "pfAll": "Allergies ou autres problèmes de santé", "pfUsed": "Avez-vous déjà consommé du cannabis ?", "pfYes": "Oui", "pfNoA": "Non", "pfPreg": "Êtes-vous enceinte ou allaitez-vous ?", "pfPregW": "Désolé, le cannabis ne peut pas être prescrit pendant la grossesse ou l'allaitement.", "pfVisit": "Quand pensez-vous venir ?", "pfVisitH": "Par exemple : aujourd'hui à 16 h", "pfK1": "J'ai 20 ans ou plus", "pfK2": "Les informations fournies sont exactes", "pfK3": "Je comprends que le praticien décide après la consultation et que l'ordonnance n'est pas garantie", "pfK4": "J'accepte que The Loud Lounge utilise ces informations uniquement pour mon ordonnance", "pfSign": "Tapez votre nom complet pour confirmer", "pfPriv": "Ce formulaire n'est pas enregistré sur notre site. Il part directement de votre téléphone vers notre WhatsApp ou LINE. N'oubliez pas votre passeport.", "pfBack": "← Retour", "pfNext": "Suivant →", "pfSend": "Envoyer sur WhatsApp", "pfLine": "Copier et ouvrir LINE", "pfReq": "Merci de remplir les champs obligatoires.", "pfAge": "Vous devez avoir 20 ans ou plus pour obtenir une ordonnance.", "pfConf": "Merci de cocher toutes les cases et de taper votre nom pour confirmer.", "pfCopied": "Formulaire copié. Collez-le dans notre discussion LINE.","stLow": "Bientôt épuisé", "stOk": "En stock", "addA": "Ajouter à la commande", "sold": "Épuisé", "stNote": "Stock vérifié à notre caisse", "hot": "Chaud", "iced": "Glacé", "pc1": "1 pièce", "pc3": "3 pièces", "deal": "3 embouts au hasard + Jay Case", "revSrc": "Avis Google", "less": "Un de moins", "more": "Un de plus", "copied": "Commande copiée. Collez-la dans notre discussion LINE.", "copyFail": "Copie impossible. Envoyez votre commande sur WhatsApp.", "hDrinks": "Boissons", "hCoffee": "Café / thé", "hMilk": "Milkshakes", "hProt": "Shakes protéinés", "hIce": "Glaces", "hFresh": "Nouvel arrivage", "hFlower": "Fleurs", "hHash": "Haschich", "hPre": "Pre-rolls", "hEd": "Comestibles", "hMed": "Shakes au cannabis", "hCock": "Cocktails au cannabis", "hTob": "Tabac à rouler", "hSnus": "Snus et sachets de nicotine", "hRip": "Riptip", "hLocal": "Verre fait à Koh Samui", "oat": "Lait d'avoine : ฿10 en plus", "protNote": "Tous avec 1 dose de whey, 1 banane, 1 c. à soupe de beurre de cacahuète et 250 ml de lait (530 kcal, 48 g de glucides, 20 g de lipides, 38 g de protéines). Flocons d'avoine ฿20, protéine en plus ฿80, banane ฿20.", "iceNote": "Chocolat, fraise ou vanille, avec sauce fudge au chocolat. Toppings à ฿30 : Oreo, Biscoff, M&M.", "inHouse": "Faits maison", "medShNote": "Dose de 35 mg de rosin de haschich. Doses supplémentaires disponibles en boutique.", "cockNote": "Dose de 50 mg de sirop de rosin. Doses supplémentaires disponibles en boutique.", "snusNote": "Prix par boîte.", "gSunD": "Boissons au coucher du soleil", "gChill": "Coin détente sur la plage", "gSail": "Voilier au large de Bang Po", "gPreV": "Pre-rolls", "gFire": "Feu de camp sur la plage", "gKayP": "Pagayer au coucher du soleil", "gRosin": "Live rosin", "gBarV": "Au bar", "gKayM": "Kayak au lever du soleil à Bang Po", "gClear": "Eau claire à Bang Po", "gView": "La vue depuis le lounge", "gMorn": "Matin à Bang Po", "gBoat": "Bateau longtail", "gBuff": "Buffle sur la plage de Bang Po", "gKayV": "Kayak au coucher du soleil", "gSwim": "Baignade devant la plage", "gBeachV": "Plage de Bang Po", "gSun": "Coucher de soleil à Bang Po", "gBud": "Fleurs thaïlandaises", "gBurn": "Embout en verre et joint", "gTipB": "Pendentifs en verre", "gGlassV": "Verre local", "gPalm": "Notre palmier au coucher du soleil", "gSunS": "Coucher de soleil depuis le lounge", "gTrio": "Matcha, moka et thé thaï glacés", "gLounge": "À l'intérieur du lounge", "gCupS": "Café à emporter", "gFeet": "Détente à Bang Po", "gRig": "Bong en verre au coucher du soleil", "gCofT": "Café sur la plage", "gKayak2": "Kayak au coucher du soleil", "gBeach": "Plage de Bang Po", "gTips": "Pendentif tasseur en verre", "gBar": "Café et boissons au bar", "gCase": "Notre collection de verre", "gPre": "Pre-rolls faits maison", "gSea": "Boissons au bord de la mer", "gKayak": "Kayak au crépuscule", "gPend": "Pendentif en verre", "gJar": "Boissons et un bocal Loud Lounge", "gIced": "Café glacé au bord de la mer", "gMocha": "Moka glacé sur la plage", "gCupB": "Café avec vue sur la mer", "gTipK": "Kit d'embouts en verre", "gCones": "On roule des pre-rolls", "gWig": "Verre wig-wag", "navMenu": "Menu", "nHome": "Accueil", "nMenu": "Carte", "nRx": "Ordonnances", "nGlass": "Boutique de verre", "nGal": "Galerie", "nVisit": "Nous trouver", "heroH": "Dispensaire de plantes sur la plage !\nKoh Samui, Thaïlande", "heroP": "Fleurs de cannabis thaïlandaises des meilleurs cultivateurs de Samui et des environs. Installez-vous, commandez un shake ou un café, et demandez à notre équipe les variétés du jour.", "heroB1": "Voir la carte", "heroB2": "Écrire sur WhatsApp", "tk1": "Fleurs thaïes de cultivateurs de Samui", "tk2": "Verre fait à Koh Samui", "tk3": "Ordonnance en 10 minutes", "tk4": "20 ans et plus", "f1h": "Le lounge", "f1p": "Café, thé thaï, shakes aux fruits, milkshakes, shakes protéinés et glaces. Un endroit détendu pour s'asseoir, discuter et prendre son temps.", "f1a": "Carte des boissons", "f2h": "Fleurs fraîches", "f2p": "Arrivages réguliers de fleurs thaïes de cultivateurs locaux, et des pre-rolls. Les variétés changent souvent : demandez à notre équipe ce qu'il y a aujourd'hui.", "f2a": "Variétés du jour", "f3h": "Boutique de verre", "f3p": "Embouts en verre, kits, étuis et tasseurs, dont des pièces faites à la main par des artistes verriers de Koh Samui.", "f3a": "Voir le verre", "lawH": "Une ordonnance est nécessaire pour acheter du cannabis", "lawP": "La loi thaïlandaise exige désormais une ordonnance pour acheter du cannabis. Nous pouvons vous obtenir une ordonnance de 30 jours en boutique. Cela ne prend qu'environ 10 minutes. Des cartes de membre sont aussi disponibles.", "lawB": "Comment obtenir une ordonnance", "kyH": "Kayak et snorkeling sur la plage de Bang Po", "kyP": "Nous sommes directement sur la plage. Partez en kayak sur l'eau calme du matin ou pagayez vers le coucher du soleil, et empruntez un équipement de snorkeling pour explorer les fonds.", "ky1": "Location de kayak", "ky1s": "de l'heure, toute la journée", "ky2": "Équipement de snorkeling", "free": "Gratuit", "ky2s": "pour nos clients", "kyB": "Écrivez à la boutique pour réserver", "kyAdd": "Ajouter 1 heure à ma commande", "kbT": "Location de kayak", "kbS": "de l'heure · réservez sur WhatsApp", "revH": "L'avis de nos clients", "revP": "Les avis de nos clients sur Google Maps.", "revB1": "Lire nos avis Google", "revB2": "Laisser un avis", "mH": "Carte", "tDrinks": "Boissons", "tCan": "Cannabis", "tMed": "Boissons infusées", "tNic": "Nicotine", "canNote": "Prix et offres disponibles en boutique uniquement. Une ordonnance valide est nécessaire pour acheter du cannabis, et le stock change souvent : écrivez-nous pour savoir ce qu'il y a aujourd'hui.", "medNote": "Les boissons infusées contiennent du cannabis et sont servies en boutique uniquement, aux clients de 20 ans et plus avec une ordonnance. Prix en boutique.", "nicNote": "Les produits à la nicotine sont vendus en boutique uniquement, aux adultes de 20 ans et plus. La nicotine crée une dépendance.", "oH": "Écrivez-nous pour commander", "oP": "Écrivez-nous sur WhatsApp ou LINE pour commander des boissons, savoir ce qui est en stock aujourd'hui ou vous renseigner sur nos pièces en verre.", "oNote": "Le cannabis est vendu en boutique uniquement, avec une ordonnance valide. Nous ne prenons pas de commandes de cannabis par message.", "rxH": "Ordonnances et cartes de membre", "rxP": "La loi thaïlandaise exige désormais une ordonnance pour acheter du cannabis. Vous devez avoir 20 ans ou plus. Nous nous en occupons en boutique, en 10 minutes environ.", "s1h": "Demandez à notre équipe", "s1p": "Dites à l'équipe que vous souhaitez une ordonnance. Apportez une pièce d'identité avec photo prouvant que vous avez 20 ans ou plus.", "s2h": "Courte consultation", "s2p": "Une consultation rapide en boutique. Tout prend environ 10 minutes.", "s3h": "Ordonnance de 30 jours", "s3p": "Votre ordonnance est valable 30 jours et couvre jusqu'à 30 grammes de fleurs de cannabis sur cette période. Renseignez-vous sur la carte de membre si vous revenez souvent.", "brH": "À apporter", "br1": "Votre passeport ou carte d'identité thaïlandaise, prouvant que vous avez 20 ans ou plus", "br2": "La liste des médicaments ou compléments que vous prenez", "br3": "Vos dossiers médicaux ou certificats sur votre état de santé, si vous en avez", "br4": "Votre ordonnance thaïlandaise actuelle, en cas de renouvellement", "cdH": "Affections reconnues", "cdP": "Selon les règles thaïlandaises actuelles, les fleurs de cannabis peuvent être prescrites pour ces affections :", "cd1": "Insomnie ou troubles du sommeil", "cd2": "Douleurs chroniques, y compris au dos, aux muscles et aux articulations", "cd3": "Migraines et maux de tête", "cd4": "Stress et anxiété", "cd5": "Perte d'appétit", "cdNote": "Le praticien décide après la consultation, et l'ordonnance n'est pas garantie. Les ordonnances et cartes médicales étrangères ne sont pas acceptées.", "b1": "Ordonnance de 30 jours", "b1f": "Ordonnance offerte dès ฿1 500 d'achat", "b4": "de fleurs sur 30 jours", "min": "min", "b2": "du début à la fin", "b3": "Pièce d'identité requise", "kH": "Bon à savoir : les règles en Thaïlande", "kP": "Nous voulons que chacun passe un séjour détendu et sans souci à Samui. Voici un petit guide sympa des règles actuelles.", "k1h": "Votre ordonnance couvre 30 g pour 30 jours", "k1p": "Une ordonnance couvre jusqu'à 30 grammes de fleurs de cannabis sur 30 jours. Les ordonnances et cartes médicales étrangères ne sont pas valables en Thaïlande.", "k2h": "Pas de fumée en public", "k2p": "Fumer du cannabis dans les lieux publics, comme les plages, les rues, les parcs et les restaurants, est considéré comme une nuisance publique, même avec une ordonnance. Les amendes vont jusqu'à ฿25 000, avec jusqu'à 3 mois de prison. Vous êtes les bienvenus pour vous détendre dans notre lounge, ou dans un lieu privé.", "k3h": "Gardez votre ordonnance sur vous", "k3p": "Ayez toujours votre ordonnance sur vous quand vous transportez du cannabis, et gardez-le dans le sachet ou l'emballage d'origine. Ne transportez que la quantité couverte par votre ordonnance.", "k4h": "Ne le sortez pas de Thaïlande", "k4p": "Sortir du cannabis du pays est considéré comme de la contrebande et lourdement puni, y compris par la prison. La plupart des pays en interdisent aussi l'entrée. Finissez-le ou laissez-le avant votre vol.", "k5h": "Qui ne peut pas acheter", "k5p": "Le cannabis n'est pas vendu aux moins de 20 ans, aux élèves et étudiants, ni aux femmes enceintes ou qui allaitent.", "k6h": "Pas de vape, pas de conduite", "k6p": "Les vapes et cigarettes électroniques sont illégales en Thaïlande, y compris les vapes au THC. Ne conduisez jamais de voiture ou de scooter après avoir consommé du cannabis.", "kNote": "Ceci est une information générale, pas un conseil juridique. Les règles thaïlandaises sur le cannabis changent souvent. Demandez à notre équipe en cas de doute.", "rxSmall": "Les offres sur les ordonnances changent de temps en temps. Renseignez-vous auprès de l'équipe.", "rxB": "Écrivez-nous sur WhatsApp", "rxL": "Écrivez-nous sur LINE", "gH": "Boutique de verre", "gP": "Embouts en verre, étuis et accessoires. Une partie de notre gamme est faite à la main par des artistes verriers de Koh Samui.", "galH": "Galerie", "galP": "Un aperçu de The Loud Lounge.", "fAll": "Tout", "fBeach": "Lounge et plage", "fDrinks": "Boissons", "fFlower": "Fleurs", "fGlass": "Verre", "close": "Fermer", "vH": "Nous trouver", "vPlace": "Plage de Bang Po, Koh Samui", "vMap": "Retrouvez-nous sur Google Maps pour l'itinéraire, les photos et les avis.", "vMapB": "Ouvrir dans Google Maps", "vContact": "Contact et horaires", "vHours": "Horaires d'ouverture", "hMT": "Lundi – mardi", "hWS": "Mercredi – dimanche", "vLine": "Ajoutez-nous sur LINE", "vPhone": "Téléphone", "fP": "Détendez-vous au Loud Lounge, un dispensaire de cannabis médical et une boutique de cannabis de premier plan sur la plage de Bang Po, à Koh Samui, en Thaïlande. Nous proposons du cannabis artisanal haut de gamme, des fleurs de cannabis médical, de la weed top qualité, du cannabis bio cultivé localement, des pre-rolls et plus encore. Notre équipe vous aide à trouver le cannabis qui vous convient pour la détente, la créativité, le soulagement de la douleur et le sommeil. Ordonnances disponibles en boutique. Profitez de notre lounge cannabis en bord de plage ou emportez-le. Nous proposons aussi la location de kayaks, du snorkeling, du café frais, des shakes aux fruits, des shakes protéinés et des milkshakes. Vous trouverez aussi ZYN, VELO et du snus à la nicotine. Bonne weed, bons drinks, ambiance plage. Passez, posez-vous et venez dire « high » au Loud Lounge. 💚😶‍🌫️", "fPages": "Pages", "fContact": "Contact", "legal": "Réservé aux adultes de 20 ans et plus. Une ordonnance valide est nécessaire pour acheter du cannabis en Thaïlande. Aucun cannabis n'est vendu ni livré en ligne. Consommez de façon responsable et ne conduisez jamais après usage.", "bView": "Voir ma commande", "bH": "Votre commande", "bTot": "Total", "bName": "Votre nom", "bWhen": "Heure", "bWhere": "Où", "bW1": "À récupérer au bar", "bW2": "À apporter à ma table ou mon transat", "bNote": "Remarque", "bSendWA": "Envoyer la commande sur WhatsApp", "bSendLN": "Copier la commande et ouvrir LINE", "bFine": "Nous vous répondrons pour confirmer la commande. Paiement au bar au moment du retrait. Le cannabis ne peut pas être commandé en ligne : venez en boutique.", "bClr": "Vider ma commande", "gateH": "Avez-vous 20 ans ou plus ?", "gateP": "Ce site contient des informations sur le cannabis et est réservé aux adultes de 20 ans et plus.", "gYes": "Oui, j'ai 20 ans ou plus", "gNo": "Non", "gMsg": "Désolé, vous devez avoir 20 ans ou plus pour visiter ce site."},
+ru:{"tDrinks": "Напитки", "tGl": "Стекло", "glMore": "Весь магазин стекла","tSn": "Снеки", "hBisc": "Печенье", "hChoc": "Шоколад", "hCans": "Холодные напитки", "a_Slow burn": "Медленное горение", "a_500ml": "500 мл", "a_1.5 litre": "1,5 литра", "a_Chocolate malt milk": "Шоколадно-солодовое молоко","tAcc": "Аксессуары", "hPap": "Бумага и конусы", "hTipF": "Типсы и фильтры", "hGear": "Гриндеры, зажигалки и другое", "a_Papers + tips": "Бумага + типсы", "a_Activated carbon filters": "Угольные фильтры", "a_Empty replacement": "Пустой запасной футляр","gGK": "Стеклянные типсы Green Karma","gPack": "Стеклянный трамбовщик-кулон","bKy": "Каяк можно взять только в лаунже, поэтому доставка для этого заказа недоступна.","bHow": "Самовывоз или доставка", "bW3": "Доставка", "bAd": "Адрес доставки", "bAdH": "Отель, вилла или адрес и номер комнаты", "bDelN": "Доставляем только напитки и стекло. Время и стоимость доставки подтвердим в ответе. Можно также отправить нам геолокацию в WhatsApp.","pfLen": "Как долго у вас это состояние?", "pfL1": "Меньше 3 месяцев", "pfL2": "От 3 до 6 месяцев", "pfL3": "От 6 до 12 месяцев", "pfL4": "Больше года", "pfLenTip": "Чтобы получить рецепт, состояние должно длиться больше 3 месяцев.", "pfLenW": "Извините, мы можем выписать рецепт только при состоянии, которое длится больше 3 месяцев.","gKit": "Набор стеклянных мундштуков ручной работы", "gJay": "Кейс Jay micro case", "gRip": "Стеклянный мундштук Riptip", "gXXL": "Riptip XXL", "gFumed": "Стеклянные мундштуки ручной работы, fumed","pfGo": "Заполнить анкету до визита", "pfH": "Анкета на рецепт", "pfP": "Сэкономьте время в магазине: заполните анкету и отправьте её нам в WhatsApp. Рецепт выдаётся в магазине после короткой консультации со специалистом.", "pfS1": "О вас", "pfS2": "Здоровье", "pfS3": "Подтвердить и отправить", "pfName": "Полное имя", "pfNameH": "Как в паспорте или удостоверении", "pfDob": "Дата рождения", "pfNat": "Гражданство", "pfId": "Номер паспорта или удостоверения", "pfPhone": "Телефон или WhatsApp", "pfOpt": "(необязательно)", "pfCond": "Для чего вам нужен рецепт?", "pfMeds": "Лекарства или добавки, которые вы принимаете", "pfAll": "Аллергии или другие заболевания", "pfUsed": "Вы раньше употребляли каннабис?", "pfYes": "Да", "pfNoA": "Нет", "pfPreg": "Вы беременны или кормите грудью?", "pfPregW": "Извините, каннабис нельзя назначать во время беременности или кормления грудью.", "pfVisit": "Когда вы планируете прийти?", "pfVisitH": "Например: сегодня в 16:00", "pfK1": "Мне 20 лет или больше", "pfK2": "Указанная информация верна", "pfK3": "Я понимаю, что решение принимает специалист после консультации и рецепт не гарантирован", "pfK4": "Я согласен(на), чтобы The Loud Lounge использовал эти данные только для оформления рецепта", "pfSign": "Введите полное имя для подтверждения", "pfPriv": "Анкета не сохраняется на нашем сайте. Она отправляется прямо с вашего телефона в наш WhatsApp или LINE. Не забудьте взять паспорт.", "pfBack": "← Назад", "pfNext": "Далее →", "pfSend": "Отправить в WhatsApp", "pfLine": "Скопировать и открыть LINE", "pfReq": "Пожалуйста, заполните обязательные поля.", "pfAge": "Чтобы получить рецепт, вам должно быть не меньше 20 лет.", "pfConf": "Пожалуйста, отметьте все пункты и введите имя для подтверждения.", "pfCopied": "Анкета скопирована. Вставьте её в наш чат в LINE.","stLow": "Заканчивается", "stOk": "В наличии", "addA": "Добавить в заказ", "sold": "Нет в наличии", "stNote": "Наличие по данным нашей кассы", "hot": "Горячий", "iced": "Холодный", "pc1": "1 шт.", "pc3": "3 шт.", "deal": "3 случайных типса + Jay Case", "revSrc": "Отзыв в Google", "less": "На один меньше", "more": "На один больше", "copied": "Заказ скопирован. Вставьте его в наш чат в LINE.", "copyFail": "Не удалось скопировать. Отправьте заказ через WhatsApp.", "hDrinks": "Напитки", "hCoffee": "Кофе / чай", "hMilk": "Молочные коктейли", "hProt": "Протеиновые коктейли", "hIce": "Мороженое", "hFresh": "Свежее поступление", "hFlower": "Шишки", "hHash": "Гашиш", "hPre": "Пре-роллы", "hEd": "Съедобное", "hMed": "Коктейли с каннабисом", "hCock": "Каннабис-коктейли", "hTob": "Табак для самокруток", "hSnus": "Снюс и никотиновые пакетики", "hRip": "Riptip", "hLocal": "Стекло с Самуи", "oat": "Овсяное молоко +฿10", "protNote": "В каждом: 1 мерная ложка сывороточного протеина, 1 банан, 1 ст. л. арахисовой пасты и 250 мл молока (530 ккал, 48 г углеводов, 20 г жиров, 38 г белка). Овсянка ฿20, дополнительный протеин ฿80, банан ฿20.", "iceNote": "Шоколадное, клубничное или ванильное, с шоколадным соусом фадж. Топпинги за ฿30: Oreo, Biscoff, M&M.", "inHouse": "Собственного производства", "medShNote": "Доза 35 мг хэш-розина. Дополнительные дозы — в магазине.", "cockNote": "Доза 50 мг розинового сиропа. Дополнительные дозы — в магазине.", "snusNote": "Цена за банку.", "gSunD": "Напитки на закате", "gChill": "Место для отдыха на пляже", "gSail": "Парусник у Банг По", "gPreV": "Пре-роллы", "gFire": "Костёр на пляже", "gKayP": "На каяке в закат", "gRosin": "Лайв-розин", "gBarV": "У бара", "gKayM": "Каяк на рассвете в Банг По", "gClear": "Прозрачная вода в Банг По", "gView": "Вид из лаунжа", "gMorn": "Утро в Банг По", "gBoat": "Лодка лонгтейл", "gBuff": "Буйвол на пляже Банг По", "gKayV": "Каяк на закате", "gSwim": "Купание у пляжа", "gBeachV": "Пляж Банг По", "gSun": "Закат в Банг По", "gBud": "Тайские шишки", "gBurn": "Стеклянный типс и косяк", "gTipB": "Стеклянные кулоны", "gGlassV": "Местное стекло", "gPalm": "Наша пальма на закате", "gSunS": "Закат из лаунжа", "gTrio": "Холодные матча, мокко и тайский чай", "gLounge": "В лаунже", "gCupS": "Кофе с собой", "gFeet": "Отдых в Банг По", "gRig": "Стеклянный бонг на закате", "gCofT": "Кофе на пляже", "gKayak2": "Каяк на закате", "gBeach": "Пляж Банг По", "gTips": "Стеклянный кулон-трамбовка", "gBar": "Кофе и напитки у бара", "gCase": "Наша коллекция стекла", "gPre": "Пре-роллы собственного производства", "gSea": "Напитки у моря", "gKayak": "Каяк в сумерках", "gPend": "Стеклянный кулон", "gJar": "Напитки и банка Loud Lounge", "gIced": "Холодный кофе у моря", "gMocha": "Холодный мокко на пляже", "gCupB": "Кофе с видом на море", "gTipK": "Набор стеклянных типсов", "gCones": "Крутим пре-роллы", "gWig": "Стекло вигваг", "navMenu": "Меню", "nHome": "Главная", "nMenu": "Меню", "nRx": "Рецепты", "nGlass": "Стекло", "nGal": "Галерея", "nVisit": "Как добраться", "heroH": "Травяной диспенсари на пляже!\nКо Самуи, Таиланд", "heroP": "Тайские шишки каннабиса от лучших гроверов Самуи и окрестностей. Присаживайтесь, закажите коктейль или кофе и спросите у нашей команды о сортах дня.", "heroB1": "Смотреть меню", "heroB2": "Написать в WhatsApp", "tk1": "Тайские шишки от гроверов Самуи", "tk2": "Стекло с Самуи", "tk3": "Рецепт за 10 минут", "tk4": "Только 20+", "f1h": "Лаунж", "f1p": "Кофе, тайский чай, фруктовые шейки, молочные и протеиновые коктейли, мороженое. Уютное место, чтобы посидеть, пообщаться и никуда не спешить.", "f1a": "Меню напитков", "f2h": "Свежие шишки", "f2p": "Свежие поступления тайских шишек от местных гроверов и пре-роллы. Сорта часто меняются, спросите у нашей команды, что есть сегодня.", "f2a": "Сорта дня", "f3h": "Стекло", "f3p": "Стеклянные типсы, наборы, кейсы и трамбовки для косяков, в том числе изделия ручной работы от стеклодувов с Самуи.", "f3a": "Смотреть стекло", "lawH": "Для покупки каннабиса нужен рецепт", "lawP": "По тайскому закону для покупки каннабиса теперь нужен рецепт. Мы оформим рецепт на 30 дней прямо в магазине. Это занимает всего около 10 минут. Также доступны клубные карты.", "lawB": "Как получить рецепт", "kyH": "Каяки и снорклинг на пляже Банг По", "kyP": "Мы прямо на пляже. Выходите на каяке по спокойной утренней воде или плывите навстречу закату, а маску с трубкой можно взять у нас.", "ky1": "Прокат каяков", "ky1s": "в час, весь день", "ky2": "Снаряжение для снорклинга", "free": "Бесплатно", "ky2s": "для наших гостей", "kyB": "Напишите нам, чтобы забронировать", "kyAdd": "Добавить 1 час в заказ", "kbT": "Прокат каяков", "kbS": "в час · бронь в WhatsApp", "revH": "Что говорят наши гости", "revP": "Отзывы наших гостей в Google Картах.", "revB1": "Читать отзывы в Google", "revB2": "Оставить отзыв", "mH": "Меню", "tDrinks": "Напитки", "tCan": "Каннабис", "tMed": "Напитки с каннабисом", "tNic": "Никотин", "canNote": "Цены и акции только в магазине. Для покупки каннабиса нужен действующий рецепт. Ассортимент часто меняется, напишите нам, чтобы узнать, что есть сегодня.", "medNote": "Напитки с каннабисом подаются только в магазине, гостям от 20 лет с рецептом. Цены в магазине.", "nicNote": "Никотиновая продукция продаётся только в магазине, взрослым от 20 лет. Никотин вызывает зависимость.", "oH": "Напишите нам, чтобы заказать", "oP": "Напишите нам в WhatsApp или LINE, чтобы заказать напитки, узнать, что есть в наличии сегодня, или спросить о стекле.", "oNote": "Каннабис продаётся только в магазине при наличии действующего рецепта. Заказы на каннабис по сообщениям мы не принимаем.", "rxH": "Рецепты и клубные карты", "rxP": "По тайскому закону для покупки каннабиса теперь нужен рецепт. Вам должно быть не меньше 20 лет. Мы всё оформим в магазине примерно за 10 минут.", "s1h": "Обратитесь к нашей команде", "s1p": "Скажите, что хотите получить рецепт. Возьмите документ с фото, подтверждающий, что вам есть 20 лет.", "s2h": "Короткая консультация", "s2p": "Быстрая консультация в магазине. Всё вместе занимает около 10 минут.", "s3h": "Рецепт на 30 дней", "s3p": "Рецепт действует 30 дней и покрывает до 30 граммов шишек каннабиса за этот срок. Спросите о клубной карте, если планируете приходить снова.", "brH": "Что взять с собой", "br1": "Паспорт или тайское удостоверение личности, подтверждающее, что вам есть 20 лет", "br2": "Список лекарств или добавок, которые вы принимаете", "br3": "Медицинские документы или справки о вашем состоянии, если они есть", "br4": "Ваш действующий тайский рецепт, если вы его продлеваете", "cdH": "Признанные показания", "cdP": "По действующим тайским правилам шишки каннабиса могут быть назначены при следующих состояниях:", "cd1": "Бессонница или проблемы со сном", "cd2": "Хроническая боль, в том числе в спине, мышцах и суставах", "cd3": "Мигрень и головные боли", "cd4": "Стресс и тревожность", "cd5": "Потеря аппетита", "cdNote": "Окончательное решение принимает специалист после консультации, получение рецепта не гарантировано. Иностранные рецепты и медицинские карты не принимаются.", "b1": "Рецепт на 30 дней", "b1f": "Рецепт бесплатно при покупке от ฿1 500", "b4": "шишек за 30 дней", "min": "мин", "b2": "от начала до конца", "b3": "Нужен документ", "kH": "Полезно знать: правила в Таиланде", "kP": "Мы хотим, чтобы каждый гость спокойно и без проблем отдохнул на Самуи. Вот короткая и понятная памятка по действующим правилам.", "k1h": "Рецепт покрывает 30 г на 30 дней", "k1p": "Один рецепт покрывает до 30 граммов шишек каннабиса за 30 дней. Иностранные рецепты и медицинские карты в Таиланде недействительны.", "k2h": "Не курите в общественных местах", "k2p": "Курение каннабиса в общественных местах, например на пляжах, улицах, в парках и ресторанах, считается нарушением общественного порядка, даже при наличии рецепта. Штраф — до ฿25 000 и до 3 месяцев тюрьмы. Отдыхайте у нас в лаунже или в частном месте.", "k3h": "Носите рецепт с собой", "k3p": "Всегда имейте рецепт при себе, когда у вас есть каннабис, и храните его в той упаковке, в которой вы его купили. Носите с собой только то количество, которое покрывает рецепт.", "k4h": "Не вывозите из Таиланда", "k4p": "Вывоз каннабиса из страны считается контрабандой и строго наказывается, вплоть до тюрьмы. В большинстве стран ввоз тоже запрещён. Пожалуйста, используйте его или оставьте до вылета.", "k5h": "Кому нельзя покупать", "k5p": "Каннабис не продаётся лицам младше 20 лет, учащимся и студентам, а также беременным и кормящим.", "k6h": "Никаких вейпов и вождения", "k6p": "Вейпы и электронные сигареты в Таиланде запрещены, включая вейпы с ТГК. Никогда не садитесь за руль машины или скутера после употребления каннабиса.", "kNote": "Это общая информация, а не юридическая консультация. Правила о каннабисе в Таиланде часто меняются. Если сомневаетесь, спросите нашу команду.", "rxSmall": "Условия получения рецепта иногда меняются. Подробности уточняйте у персонала.", "rxB": "Спросите нас в WhatsApp", "rxL": "Напишите нам в LINE", "gH": "Стекло", "gP": "Стеклянные типсы, кейсы и аксессуары. Часть ассортимента сделана вручную стеклодувами здесь, на Самуи.", "galH": "Галерея", "galP": "Загляните в The Loud Lounge.", "fAll": "Все", "fBeach": "Лаунж и пляж", "fDrinks": "Напитки", "fFlower": "Шишки", "fGlass": "Стекло", "close": "Закрыть", "vH": "Как добраться", "vPlace": "Пляж Банг По, Ко Самуи", "vMap": "Найдите нас в Google Картах: маршрут, фото и отзывы.", "vMapB": "Открыть в Google Картах", "vContact": "Контакты и часы работы", "vHours": "Часы работы", "hMT": "Понедельник – вторник", "hWS": "Среда – воскресенье", "vLine": "Добавьте нас в LINE", "vPhone": "Телефон", "fP": "Отдохните и расслабьтесь в The Loud Lounge — ведущем диспенсари медицинского каннабиса и каннабис-шопе на пляже Банг По, Ко Самуи, Таиланд. У нас крафтовый каннабис высокого качества, шишки медицинского каннабиса, топовая трава, органический каннабис местного выращивания, пре-роллы и многое другое. Наша команда поможет подобрать каннабис для расслабления, творчества, облегчения боли и крепкого сна. Рецепты оформляем в магазине. Отдыхайте в нашем каннабис-лаунже у моря или берите с собой. А ещё у нас прокат каяков, снорклинг, свежий кофе, фруктовые шейки, протеиновые и молочные коктейли. Также в продаже ZYN, VELO и никотиновый снюс. Хорошая трава, хорошие напитки, пляжный вайб. Заходите, расслабьтесь и скажите «high» в The Loud Lounge. 💚😶‍🌫️", "fPages": "Страницы", "fContact": "Контакты", "legal": "Только для взрослых от 20 лет. Для покупки каннабиса в Таиланде нужен действующий рецепт. Каннабис не продаётся и не доставляется онлайн. Употребляйте ответственно и никогда не садитесь за руль после употребления.", "bView": "Мой заказ", "bH": "Ваш заказ", "bTot": "Итого", "bName": "Ваше имя", "bWhen": "Время", "bWhere": "Где", "bW1": "Заберу у бара", "bW2": "Принесите к моему столику или шезлонгу", "bNote": "Комментарий", "bSendWA": "Отправить заказ в WhatsApp", "bSendLN": "Скопировать заказ и открыть LINE", "bFine": "Мы ответим, чтобы подтвердить заказ. Оплата у бара при получении. Каннабис нельзя заказать онлайн: приходите к нам в магазин.", "bClr": "Очистить заказ", "gateH": "Вам есть 20 лет?", "gateP": "Этот сайт содержит информацию о каннабисе и предназначен только для взрослых от 20 лет.", "gYes": "Да, мне 20+", "gNo": "Нет", "gMsg": "Извините, этот сайт доступен только лицам от 20 лет."}
+};
+const D=[
+{k:"hDrinks",en:"Drinks",items:[["Fruit shake","Mango, pineapple, watermelon, berry","฿90"],["Mixed fruit shake","","฿120"],["Sodas","Honey & lemon, mango, passionfruit","฿80"],["Beer (can)","","฿60"],["Beer (glass)","","฿100 / ฿160"]]},
+{k:"hCans",en:"Cold drinks",ph:1,items:[["Aura mineral water","500ml","฿20","dr8"],["Water","1.5 litre","฿50"],["Singha soda water","","฿30","dr7"],["Coca-Cola","","฿40","dr9"],["Coke No Sugar","","฿40","dr2"],["Sprite","","฿40","dr1"],["Fanta","","฿40"],["Lipton lemon ice tea","","฿40","dr4"],["Lipton peach ice tea","","฿40","dr3"],["Oishi green tea honey lemon","500ml","฿40","dr6"],["Ovaltine","Chocolate malt milk","฿30","dr5"]]},
+{k:"hCoffee",en:"Coffee / tea",hc:1,items:[["PG Tips (tea)","฿60",""],["Thai tea","","฿80"],["Green tea","","฿80"],["Espresso","฿60","฿70"],["Americano","฿60","฿70"],["Latte","฿80","฿90"],["Cappuccino","฿80","฿90"],["Mocha","","฿100"]],note:["oat","฿10 extra for oat milk"]},
+{k:"hMilk",en:"Milkshakes",items:[["Chocolate","","฿150"],["Strawberry","","฿150"],["Banana","","฿150"],["Oreo","","฿160"],["Peanut butter","","฿160"],["Biscoff","","฿160"]]},
+{k:"hProt",en:"Protein shakes",items:[["Chocolate","","฿180"],["Vanilla","","฿180"],["Banana","","฿180"]],note:["protNote","All come with 1 scoop whey protein, 1 banana, 1 tbsp peanut butter and 250ml milk (530 kcal, 48g carbs, 20g fat, 38g protein). Add oats ฿20, extra protein ฿80, banana ฿20."]}
+];
+const C=[
+{k:"hFresh",en:"Fresh drop",s:[["Fruit Stand","Hybrid","THC 24% · CBD 2%","Thin Mint GSC × Original Z"],["Papaya Frosting","Hybrid","THC 22% · CBD 2%","Papayamosa × Banana Frosting"],["Animal Tsunami","Hybrid","THC 24% · CBD 2%","Animal Cookies × Caramel Tsunami"],["Big Z","Hybrid","THC 24% · CBD 3%","Original Z × Zangria"]]},
+{k:"hFlower",en:"Flower",s:[["Strawberry Haze","Sativa","THC 24% · CBD 2%","Haze × Strawberry Guava"],["Tricho Jordan","Indica","THC 22% · CBD 2%","Chimera #2 × Chimera #3"],["Flying Hawaiian","Hybrid","THC 25% · CBD 2%","Truffaloha #1 × Chimera #3"],["Garlic Fusion","Hybrid","THC 24% · CBD 2%","Terple #17 × Garlic Sherbet"],["Cherry Milk","Hybrid","THC 24% · CBD 2%","Cherry Pie × Cereal Milk"],["Rollinia","Sativa","THC 24% · CBD 2%","Wifi Mints × Rollinia"]]},
+{k:"hHash",en:"Hash",s:[["Strawberry Gas","WPFF 90u","La Kalada","Leeroy OG × Strawberry Jack",1],["Orange Groovy × Tropicanna","WPFF 90u","La Kalada · 2nd place, 2026 Bangkok Full Moon Sesh","",1],["KD Mango Bukake","Sativa","","KD Mango × Bukake"],["Berry Banger","Hybrid","","Blueberry Muffin × Headbanger"],["Tropicali","Hybrid","","Tropicana Cookies × Runtz"]]},
+{k:"hPre",en:"Pre-rolls",s:[["Strawberry Haze","Sativa","0.7g pure flower",""]],note:["inHouse","Made in house"]},
+{k:"hEd",en:"Edibles",s:[["Mega Dose Syrup","Gemini","250mg hash rosin",""],["Fudge Brownie","Gemini","Hash rosin","",1],["Rosin Syrup","Gemini","100mg hash rosin",""],["Nerd Clusters","Gemini","Hash rosin","",1]]}
+];
+const M=[
+{k:"hMed",en:"Medicated shakes",s:[["Chocolate"],["Oreo"],["Peanut butter"],["Biscoff"]],note:["medShNote","35mg dose of hash rosin. Extra doses available in store."]},
+{k:"hCock",en:"Cannabis cocktails",s:[["Mango Kush"],["Berry Haze"],["Lemon Spritz"]],note:["cockNote","50mg dose of rosin syrup. Extra doses available in store."]}
+];
+const N=[
+{k:"hTob",en:"Rolling tobacco",items:[["Pueblo Organic","30g","฿750"],["Pueblo Blue","30g","฿750"],["Golden Virginia","50g",""]]},
+{k:"hSnus",en:"Snus and nicotine pouches",items:[["Killa Cold Mint","13.2mg","฿280"],["ZYN Slim Spearmint","14.3mg","฿280"],["VELO Icy Cherry","8mg","฿280"],["VELO Lime Flame","8mg","฿280"],["VELO Tropical Mango","8mg","฿280"],["VELO Mango Flame","8mg","฿280"]],note:["snusNote","Price per tin."]}
+];
+const A=[
+{k:"hPap",en:"Papers and cones",items:[["RAW Classic King Size Slim","","฿100","acc3"],["RAW Black King Size","","฿100"],["RAW Black King Size Slim","","฿100","acc2"],["RAW Black 1¼","","฿100"],["RAW Organic Hemp King Size Slim","","฿100"],["RAW Classic Connoisseur","Papers + tips","฿150"],["RAW Black Connoisseur","Papers + tips","฿150","acc1"],["RAW Organic Hemp Connoisseur","Papers + tips","฿150"],["RAW 3m Rolls","","฿200","acc5"],["Elements King Size","","฿100","acc15"],["Elements King Size Slim","","฿100","acc19"],["Elements Rainbow King Size Slim","","฿100","acc21"],["Elements Red Hemp King Size Slim","Slow burn","฿100","acc23"],["OCB Premium Slim","","฿100","acc25"],["Elements 1¼","","฿200"],["Elements 5m Roll","","฿200"],["Elements Connoisseur","Papers + tips","฿150"],["Elements Pink Connoisseur","Papers + tips","฿150","acc22"],["Elements Single Wide","","฿80","acc12"],["Rizla Single Wide","","฿80","acc16"],["RAW Classic Pre-Rolled Cones","","฿60","acc4"]]},
+{k:"hTipF",en:"Tips and filters",items:[["RAW Tips","","฿50","acc7"],["RAW Black Tips","","฿50","acc8"],["RAW Perforated Tips","","฿50"],["Elements Ultra Thin Wide Tips","","฿50","acc10"],["Purize Regular 9mm","Activated carbon filters","฿150","acc18"]]},
+{k:"hGear",en:"Grinders, lighters and more",items:[["Clipper Lighter","","฿60","acc26"],["Grinder, plastic","","฿100"],["Grinder, hemp","","฿100"],["RAW Hemp Wick","","฿150","acc14"],["RAW Pocket Ashtray","","฿200","acc24"],["J Bands","","฿50"],["Riptip Canister","Empty replacement","฿40"]]}
+];
+function phB(arr){return arr.map(b=>`<div class="board acc${b.wide?" wide":""}"><h3>${t(b.k,b.en)}</h3><div class="bd"><ul class="items">${b.items.map(i=>`<li><span class="nmw">${i[3]?`<button type="button" class="rthumb" data-src="media/${i[3]}.webp" data-set="${i[4]||""}" aria-label="${esc(i[0])}"><img src="media/${i[3]}-t.webp" alt="" loading="lazy" width="56" height="56"></button>`:""}<span>${esc(i[0])}${i[1]?`<small>${esc(t("a_"+i[1],i[1]))}</small>`:""}</span></span>${prBtns(i[0],i[2])}</li>`).join("")}</ul>${b.note?`<p class="note">${t(b.note[0],b.note[1])}</p>`:""}</div></div>`).join("");}
+const SN=[
+{k:"tSn",en:"Snacks",wide:1,items:[["Koala's March Chocolate","","฿40","sn4"],["Koala's March Strawberry","","฿40","sn3"],["Koala's March Hokkaido Milk","","฿40","sn2"],["Koala's March Black Bitter Chocolate","","฿40","sn1"],["Pocky Chocolate","","฿40","sn5"],["Pocky Cookies & Cream","","฿20","sn6"],["Oreo Original","","฿20","sn13"],["Dewberry Strawberry","","฿30","sn14"],["Dewberry Blueberry","","฿30","sn15"],["KitKat 4 finger","","฿50","sn9"],["KitKat 2 finger","","฿30","sn10"],["M&M's Milk Chocolate","","฿20","sn11"],["M&M's Peanut","","฿20","sn12"],["Milo Nuggets","","฿30","sn7"],["Milo Choco Bar","","฿15","sn8"]]},
+{k:"hIce",en:"Ice cream",items:[["3 scoops","","฿80"]],note:["iceNote","Choose from chocolate, strawberry and vanilla, with chocolate fudge sauce. Add toppings for ฿30: Oreo, Biscoff, M&M."]}];
+const G=[
+{k:"hRip",en:"Riptip",items:[["Riptip Clear", "11mm / 13mm", "฿1,800", "฿5,000","gl14","gl14,gl15,gl47,gl48"],["Riptip Clear XXL", "11mm / 12mm", "฿1,800", "฿5,000","gl22","gl22,gl23,gl24,gl25"],["Riptip Double Dose", "7mm / 10mm / 11mm", "฿1,800", "฿5,000","gl16","gl16,gl17"],["Riptip Greens Keeper", "9mm / 10mm", "฿1,800", "฿5,000","gl49","gl49,gl50"],["Riptip Honeysuckle", "9mm / 10mm", "฿1,800", "฿5,000","gl18","gl18,gl19"],["Riptip Jet Black", "10mm / 11mm / 12mm", "฿1,800", "฿5,000"],["Riptip Portland Grey", "10mm", "฿1,800", "฿5,000","gl20","gl20,gl21"],["Riptip Rasta Gold", "8mm", "฿1,800", "฿5,000","gl44","gl44,gl45"],["Jay Case","Storage case","฿800","","gl13"]],deal:"฿5,500"},
+{k:"hLocal",en:"Glass made on Koh Samui",items:[["Glass hash tip kit","Koballkaizen","฿2,500","","gl1","gl1,gl2,gl3,gl4,gl5,gl6,gl7,gl8,gl9,gl10,gl11,gl12"],["Glass hash tips","Green Karma","฿600","฿1,500","gl28","gl28,gl26,gl27,gl29,gl30,gl31,gl32,gl33,gl34"],["Joint packer","RippinRaccoon","฿1,000","฿2,700","gl35","gl35,gl36,gl37,gl38,gl39,gl40,gl41,gl42,gl43,gl46"]]}
+];
+const $=i=>document.getElementById(i);
+let STK={},stkAt=null;
+const stk=n=>STK[n];
+const stkLow=x=>x.u==="g"?x.q<10:x.q<=2;
+function stkTag(n){const x=stk(n);if(!x)return "";if(x.q<=0)return soldTag();return stkLow(x)?`<span class="stk low">${t("stLow","Low stock")}</span>`:`<span class="stk ok">${t("stOk","In stock")}</span>`}
+const num=p=>+String(p).replace(/[^\d]/g,"");
+const addBtn=(n,o,p,dis)=>`<button type="button" class="add" data-n="${esc(n)}" data-o="${esc(o||"")}" data-p="${num(p)}"${dis?" disabled":""} aria-label="${esc(t("addA","Add to order")+": "+n+(o?" ("+o+")":"")+" "+p)}">${p}</button>`;
+const prBtns=(n,pr)=>{const a=String(pr).split("/").map(x=>x.trim()).filter(Boolean);return a.length>1?`<span class="pr" style="display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap">${a.map((x,i)=>addBtn(n,i?"large":"small",x)).join("")}</span>`:`<span class="pr">${a[0]?addBtn(n,"",a[0]):""}</span>`};
+let lang="en";
+const t=(k,en)=>lang!=="en"&&T[lang]&&T[lang][k]?T[lang][k]:en;
+// Google reviews: add [name, stars, text, when] for each review the owner supplies.
+const R=[];
+let galF="all";
+function filterGal(f){galF=f;document.querySelectorAll("#gal figure").forEach(x=>x.hidden=f!="all"&&x.dataset.c!=f);document.querySelectorAll("#gfil button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==f))}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const soldTag=()=>`<span class="sold">${t("sold","Sold out")}</span>`;
+
+function render(){
+ if(stkAt){const n=$("stkNote");n.hidden=false;n.textContent=t("stNote","Stock checked from our till")+": "+stkAt.toLocaleString({th:"th-TH",de:"de-DE",fr:"fr-FR",ru:"ru-RU"}[lang]||"en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Bangkok"})}
+ $("pDrinks").innerHTML=`<div class="grid2">${D.map(b=>b.ph?phB([b]):`<div class="board"><h3>${t(b.k,b.en)}</h3><div class="bd">${b.hc?`<div class="hcHead"><span></span><span>${t("hot","Hot")}</span><span>${t("iced","Iced")}</span></div><ul class="items hc">${b.items.map(i=>`<li><span>${esc(i[0])}</span><span class="pr">${i[1]?addBtn(i[0],"hot",i[1]):""}</span><span class="pr">${i[2]?addBtn(i[0],"iced",i[2]):""}</span></li>`).join("")}</ul>`:`<ul class="items">${b.items.map(i=>`<li><span>${esc(i[0])}${i[1]?`<small>${esc(i[1])}</small>`:""}</span>${prBtns(i[0],i[2])}</li>`).join("")}</ul>`}${b.note?`<p class="note">${t(b.note[0],b.note[1])}</p>`:""}</div></div>`).join("")}</div>`;
+  $("accGrid").innerHTML=phB(A);$("snGrid").innerHTML=phB(SN);
+ $("nicGrid").innerHTML=N.map(b=>`<div class="board"><h3>${t(b.k,b.en)}</h3><div class="bd"><ul class="items">${b.items.map(i=>`<li><span>${esc(i[0])}<small>${esc(i[1])} ${stk(i[0])&&stk(i[0]).q>0?stkTag(i[0]):""}</small></span>${i[2]&&!(stk(i[0])&&stk(i[0]).q<=0)?`<span class="pr">${i[2]}</span>`:soldTag()}</li>`).join("")}</ul>${b.note?`<p class="note">${t(b.note[0],b.note[1])}</p>`:""}</div></div>`).join("");
+ $("canGrid").innerHTML=C.map(b=>`<div class="board"><h3>${t(b.k,b.en)}</h3><div class="bd">${b.s.map(s=>`<div class="strain"><div><span class="meta">${esc(s[1])}${s[2]?` · ${esc(s[2])}`:""}</span><b>${esc(s[0])}</b>${s[3]?`<small>${esc(s[3])}</small>`:""}${!s[4]&&stk(s[0])&&stk(s[0]).q>0?stkTag(s[0]):""}</div>${s[4]||(stk(s[0])&&stk(s[0]).q<=0)?soldTag():""}</div>`).join("")}${b.note?`<p class="note">${t(b.note[0],b.note[1])}</p>`:""}</div></div>`).join("");
+ $("medGrid").innerHTML=M.map(b=>`<div class="board"><h3>${t(b.k,b.en)}</h3><div class="bd"><ul class="items">${b.s.map(s=>`<li><span>${esc(s[0])}</span></li>`).join("")}</ul><p class="note">${t(b.note[0],b.note[1])}</p></div></div>`).join("");
+ $("glassGrid").innerHTML=G.map(b=>`<div class="board gl"><h3>${t(b.k,b.en)}</h3><div class="bd"><div class="hcHead"><span></span><span>${t("pc1","1 pc")}</span><span>${t("pc3","3 pcs")}</span></div><ul class="items hc">${b.items.map(i=>`<li><span class="nmw">${i[4]?`<button type="button" class="rthumb" data-src="media/${i[4]}.webp" data-set="${i[5]||""}" aria-label="${esc(i[0])}"><img src="media/rt${i[4].slice(2)}.webp" alt="" loading="lazy" width="56" height="56"></button>`:""}<span><span class="k">${esc(i[1])} ${stk(i[0])?stkTag(i[0]):""}</span>${esc(i[0].replace(/^Riptip /,""))}</span></span><span class="pr">${i[2]?addBtn(i[0],"1 pc",i[2],stk(i[0])&&stk(i[0]).q<1):""}</span><span class="pr">${i[3]?addBtn(i[0],"3 pcs",i[3],stk(i[0])&&stk(i[0]).q<3):""}</span></li>`).join("")}</ul>${b.deal?`<div class="deal"><span class="t">${t("deal","3 random tips + Jay Case")}</span>${addBtn("3 random tips + Jay Case deal","",b.deal,stk("Jay Case")&&stk("Jay Case").q<1)}</div>`:""}</div></div>`).join("");$("glassGrid2").innerHTML=$("glassGrid").innerHTML;
+ const cap={sunD:["gSunD","Sunset drinks"],chill:["gChill","Chill spot on the beach"],sail:["gSail","Sailing past Bang Po"],pre:["gPreV","Pre-rolls"],fire:["gFire","Beach bonfire"],kayP:["gKayP","Paddling out at sunset"],rosin:["gRosin","Live rosin"],bar:["gBarV","At the bar"],kayM:["gKayM","Sunrise kayak on Bang Po"],clear:["gClear","Clear water at Bang Po"],view:["gView","The view from the lounge"],morn:["gMorn","Morning on Bang Po"],boat:["gBoat","Longtail boat"],buff:["gBuff","Buffalo on Bang Po Beach"],kayV:["gKayV","Kayaking at sunset"],swim:["gSwim","Swimming off the beach"],beach:["gBeachV","Bang Po Beach"],sun:["gSun","Sunset on Bang Po"],bud:["gBud","Thai flower"],burn:["gBurn","Glass tip and joint"],tipB:["gTipB","Glass pendants"],glassV:["gGlassV","Local glass"]};
+ const I=[["p","palm","beach","gPalm","Our palm tree at sunset"],["v",30,"beach","view"],["p","gl1","glass","gKit","Handmade glass tip set"],["p","sunset-signs","beach","gSunS","Sunset from the lounge"],["p","gl2","glass","gKit","Handmade glass tip set"],["v",45,"drinks","sunD"],["p","iced-trio","drinks","gTrio","Iced matcha, mocha and Thai tea"],["p","gl3","glass","gKit","Handmade glass tip set"],
+["v",47,"beach","sun"],["p","gl4","glass","gKit","Handmade glass tip set"],["p","lounge","beach","gLounge","Inside the lounge"],["p","gl5","glass","gKit","Handmade glass tip set"],["v",35,"beach","fire"],["p","cup-sign","drinks","gCupS","Coffee to go"],["p","gl6","glass","gKit","Handmade glass tip set"],["v",37,"beach","kayP"],
+["p","gl7","glass","gKit","Handmade glass tip set"],["p","feet","beach","gFeet","Relaxing on Bang Po"],["p","gl8","glass","gKit","Handmade glass tip set"],["v",41,"drinks","bar"],["p","coffee-tray","drinks","gCofT","Coffee on the beach"],["p","gl9","glass","gKit","Handmade glass tip set"],["v",28,"beach","kayV"],["p","gl10","glass","gKit","Handmade glass tip set"],
+["v",31,"beach","kayM"],["p","gl11","glass","gKit","Handmade glass tip set"],["p","kayak2","beach","gKayak2","Kayaking at sunset"],["v",26,"beach","buff"],["p","gl12","glass","gKit","Handmade glass tip set"],["p","beach","beach","gBeach","Bang Po Beach"],["p","gl13","glass","gJay","Jay micro case"],["v",12,"beach","sun"],
+["p","gl14","glass","x14","Riptip Clear 13mm"],["v",1,"flower","bud"],["p","drinks-bar","drinks","gBar","Coffee and drinks at the bar"],["p","gl15","glass","x15","Riptip Clear 13mm"],["v",13,"beach","sun"],["p","gl16","glass","x16","Riptip Double Dose"],["p","prerolls","flower","gPre","Pre-rolls, made in house"],["p","gl17","glass","x17","Riptip Double Dose"],
+["v",16,"glass","glassV"],["p","drinks-sea","drinks","gSea","Drinks by the sea"],["p","gl18","glass","x18","Riptip Honeysuckle"],["v",2,"flower","bud"],["p","gl19","glass","x19","Riptip Honeysuckle"],["p","kayak","beach","gKayak","Kayaking at dusk"],["p","gl20","glass","x20","Riptip Portland Grey"],["v",10,"glass","tipB"],
+["p","drink-jar","drinks","gJar","Drinks and a Loud Lounge jar"],["p","gl21","glass","x21","Riptip Portland Grey"],["p","iced-tray","drinks","gIced","Iced coffee by the sea"],["p","gl22","glass","x22","Riptip Clear XXL"],["p","mocha","drinks","gMocha","Iced mocha on the beach"],["p","gl23","glass","x23","Riptip Clear XXL"],["v",44,"drinks","chill"],["v",46,"beach","buff"],
+["p","gl24","glass","x24","Riptip Clear XXL"],["v",43,"flower","pre"],["p","gl25","glass","x25","Riptip Clear XXL"],["v",49,"beach","sail"],["p","gl26","glass","gGK","Green Karma glass hash tips"],["v",48,"beach","buff"],["v",33,"beach","fire"],["p","gl27","glass","gGK","Green Karma glass hash tips"],
+["v",39,"flower","rosin"],["p","gl28","glass","gGK","Green Karma glass hash tips"],["p","cup-beach","drinks","gCupB","Coffee with a sea view"],["p","gl29","glass","gGK","Green Karma glass hash tips"],["v",42,"drinks","bar"],["v",24,"beach","morn"],["p","gl30","glass","gGK","Green Karma glass hash tips"],["v",25,"beach","boat"],
+["p","gl31","glass","gGK","Green Karma glass hash tips"],["v",18,"flower","bud"],["p","gl32","glass","gGK","Green Karma glass hash tips"],["v",14,"beach","beach"],["p","cones","flower","gCones","Rolling pre-rolls"],["p","gl33","glass","gGK","Green Karma glass hash tips"],["v",4,"glass","burn"],["p","gl34","glass","gGK","Green Karma glass hash tips"],
+["v",3,"flower","bud"],["p","gl35","glass","gPack","Glass pendant packer"],["v",17,"glass","glassV"],["v",15,"flower","burn"],["p","gl36","glass","gPack","Glass pendant packer"],["v",22,"beach","beach"],["p","gl37","glass","gPack","Glass pendant packer"],["v",27,"beach","buff"],
+["p","gl38","glass","gPack","Glass pendant packer"],["v",29,"beach","swim"],["v",32,"beach","clear"],["p","gl39","glass","gPack","Glass pendant packer"],["v",34,"beach","fire"],["p","gl40","glass","gPack","Glass pendant packer"],["v",38,"flower","rosin"],["p","gl41","glass","gPack","Glass pendant packer"],
+["v",36,"beach","fire"],["v",40,"flower","rosin"],["p","gl42","glass","gPack","Glass pendant packer"],["v",23,"beach","sun"],["p","gl43","glass","gPack","Glass pendant packer"],["v",19,"flower","bud"],["p","gl44","glass","x44","Riptip Rasta Gold"],["v",11,"glass","tipB"],
+["v",5,"flower","bud"],["p","gl45","glass","x45","Riptip Rasta Gold"],["v",20,"flower","bud"],["p","gl46","glass","gPack","Glass pendant packer"],["v",6,"flower","bud"],["p","gl47","glass","x47","Riptip Clear 11mm"],["v",21,"flower","bud"],["v",7,"flower","bud"],
+["p","gl48","glass","x48","Riptip Clear 11mm"],["v",8,"flower","bud"],["p","gl49","glass","x49","Riptip Greens Keeper"],["v",9,"flower","bud"],["p","gl50","glass","x50","Riptip Greens Keeper"]];
+ const vid=(n,c,k)=>{const l=t(cap[k][0],cap[k][1]);return `<figure class="v" data-c="${c}"><video src="media/v${n}.mp4" poster="media/v${n}-poster.webp" controls muted loop playsinline preload="none" aria-label="${esc(l)}"></video><figcaption>▶ ${l}</figcaption></figure>`};
+ const pic=(f,c,k,en)=>{const l=t(k,en);return `<figure data-c="${c}"><button type="button" class="zoom" data-src="media/${f}.webp" aria-label="${esc(l)}"><img src="media/${f}.webp" alt="${esc(l)}" loading="lazy"></button><figcaption>${l}</figcaption></figure>`};
+ $("revs").innerHTML=R.map(r=>`<div class="rev"><span class="stars" aria-label="${r[1]} / 5">${"★".repeat(r[1])}</span><blockquote>“${esc(r[2])}”</blockquote><div class="who">${esc(r[0])}<small>${t("revSrc","Google review")}${r[3]?" · "+esc(r[3]):""}</small></div></div>`).join("");
+ $("gal").innerHTML=I.map(x=>x[0]=="p"?pic(x[1],x[2],x[3],x[4]):vid(x[1],x[2],x[3])).join("");filterGal(galF);
+}
+function applyLang(l){
+ lang=l;document.documentElement.lang=l;
+ document.querySelectorAll("[data-t]").forEach(e=>{if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=t(e.dataset.t,e.dataset.en)});
+ document.querySelectorAll("[data-ph]").forEach(e=>{if(!e.dataset.phen)e.dataset.phen=e.placeholder;e.placeholder=t(e.dataset.ph,e.dataset.phen)});
+ [["lEn","en"],["lTh","th"],["lDe","de"],["lFr","fr"],["lRu","ru"]].forEach(([b,x])=>$(b).setAttribute("aria-pressed",l===x));
+ render();try{localStorage.setItem("ll-lang",l)}catch(e){}
+}
+const views=["home","menu","prescriptions","glass","gallery","visit"];
+function route(){
+ const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+ document.querySelectorAll("[data-view]").forEach(s=>s.classList.toggle("on",s.dataset.view===v));
+ document.querySelectorAll("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ $("nav").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false");
+ window.scrollTo(0,0);
+}
+const tabs=[["tDrinks","pDrinks"],["tSn","pSn"],["tCan","pCan"],["tAcc","pAcc"],["tGl","pGl"],["tMed","pMed"],["tNic","pNic"]];
+tabs.forEach(([b])=>$(b).addEventListener("click",()=>tabs.forEach(([x,p])=>{const on=x===b;$(x).setAttribute("aria-selected",on);$(p).hidden=!on})));
+$("menuBtn").addEventListener("click",()=>{const o=$("nav").classList.toggle("open");$("menuBtn").setAttribute("aria-expanded",o)});
+$("lEn").addEventListener("click",()=>applyLang("en"));
+$("lTh").addEventListener("click",()=>applyLang("th"));
+$("lDe").addEventListener("click",()=>applyLang("de"));
+$("lFr").addEventListener("click",()=>applyLang("fr"));
+$("lRu").addEventListener("click",()=>applyLang("ru"));
+addEventListener("hashchange",route);
+// Live stock: stock.json now; later the same shape from the FlowAccount link.
+fetch("stock.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;STK=j.items||{};stkAt=j.updated?new Date(j.updated):null;render();cartUI()}).catch(()=>{});
+// Basket
+let cart=[];try{cart=JSON.parse(localStorage.getItem("ll-cart")||"[]")}catch(e){}cart=cart.filter(x=>x.n!=="Kayak rental");
+const baht=n=>"฿"+n.toLocaleString("en-US");
+const save=()=>{try{localStorage.setItem("ll-cart",JSON.stringify(cart))}catch(e){}};
+function cartUI(){
+ const c=cart.reduce((a,x)=>a+x.q,0),tot=cart.reduce((a,x)=>a+x.q*x.p,0);
+ $("bBar").hidden=!c;$("bCount").textContent=c;$("bSum").textContent=baht(tot);$("bTotal").textContent=baht(tot);
+ $("bList").innerHTML=cart.map((x,i)=>`<li><span>${esc(x.n)}${x.o?`<small>${esc(x.o)}</small>`:""}</span><span class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="${esc(t("less","One less"))}">−</button>${x.q}<button type="button" data-i="${i}" data-d="1" aria-label="${esc(t("more","One more"))}">+</button></span><span>${baht(x.q*x.p)}</span></li>`).join("");
+ const ky=cart.some(x=>x.n==="Kayak rental"),dl=$("bW").querySelector('option[value="Delivery"]');
+ dl.disabled=ky;$("bKy").hidden=!ky;if(ky&&$("bW").value==="Delivery"){$("bW").value="Pick up at the bar";$("bDel").hidden=true}
+ $("bWA").href="https://wa.me/66936673259?text="+encodeURIComponent(msg());
+}
+function msg(){
+ const tot=cart.reduce((a,x)=>a+x.q*x.p,0);
+ return ["Hi Loud Lounge! Order from the website:",...cart.map(x=>`${x.q} × ${x.n}${x.o?" ("+x.o+")":""} – ${baht(x.q*x.p)}`),`Total: ${baht(tot)}`,"",`Name: ${$("bN").value||"-"}`,`Time: ${$("bT").value||"Now"}`,`${$("bW").value}`].concat($("bW").value==="Delivery"?[`Address: ${$("bAd").value||"I will send my location"}`]:[]).concat($("bNo").value?[`Note: ${$("bNo").value}`]:[]).join("\n");
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".add");if(!b||b.disabled)return;
+ const n=b.dataset.n,o=b.dataset.o,pr=+b.dataset.p,f=cart.find(x=>x.n===n&&x.o===o);
+ f?f.q++:cart.push({n,o,p:pr,q:1});save();cartUI();
+ b.classList.remove("ping");void b.offsetWidth;b.classList.add("ping");
+});
+$("bList").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const x=cart[+b.dataset.i];x.q+=+b.dataset.d;if(x.q<1)cart.splice(+b.dataset.i,1);save();cartUI();if(!cart.length)$("bDlg").close()});
+["bN","bT","bW","bNo","bAd"].forEach(i=>$(i).addEventListener("input",cartUI));
+$("bW").addEventListener("change",()=>{$("bDel").hidden=$("bW").value!=="Delivery";cartUI()});
+$("bBar").addEventListener("click",()=>{cartUI();$("bDlg").showModal()});
+$("bX").addEventListener("click",()=>$("bDlg").close());
+$("bDlg").addEventListener("click",e=>{if(e.target===$("bDlg"))$("bDlg").close()});
+$("bClr").addEventListener("click",()=>{cart=[];save();cartUI();$("bDlg").close()});
+function toast(m){const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+$("bLN").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(msg());toast(t("copied","Order copied. Paste it into our LINE chat."))}catch(e){toast(t("copyFail","Couldn't copy. Please send your order on WhatsApp."))}window.open("https://line.me/ti/p/Pv8hV-YPYu","_blank","noopener")});
+// Prescription form: nothing is stored; the customer sends it from their own phone.
+(()=>{let st=1;const S=[...document.querySelectorAll(".pfs")],P=[...$("pst").children],v=i=>$(i).value.trim();
+const age=d=>{const b=new Date(d),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a};
+const conds=()=>[...document.querySelectorAll('input[name=pfC]:checked')].map(x=>x.value);
+const rv=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value;
+function err(m){$("pfErr").textContent=m||"";$("pfErr").hidden=!m}
+function check(){
+ if(st===1){if(!v("pfName")||!v("pfDob")||!v("pfNat")||!v("pfId"))return t("pfReq","Please fill in the required fields.");const a=age(v("pfDob"));if(!(a>=20&&a<120))return t("pfAge","You must be 20 or older to get a prescription.")}
+ if(st===2){if(rv("pfL")==="Less than 3 months")return t("pfLenW","Sorry, we can only prescribe for a condition you've had for longer than 3 months.");if(rv("pfP")==="Yes")return t("pfPregW","Sorry, cannabis can't be prescribed if you're pregnant or breastfeeding.");if(!conds().length||!rv("pfL")||!rv("pfU")||!rv("pfP"))return t("pfReq","Please fill in the required fields.")}
+ if(st===3){if(!["pfK1","pfK2","pfK3","pfK4"].every(i=>$(i).checked)||!v("pfSign"))return t("pfConf","Please tick all the boxes and type your name to confirm.")}
+ return ""}
+function text(){return ["Prescription form – The Loud Lounge website","",`Name: ${v("pfName")}`,`Date of birth: ${v("pfDob")} (age ${age(v("pfDob"))})`,`Nationality: ${v("pfNat")}`,`Passport/ID: ${v("pfId")}`,`Phone: ${v("pfPhone")||"-"}`,"",`Reason: ${conds().join(", ")}`,`Had condition for: ${rv("pfL")}`,`Medicines/supplements: ${v("pfMeds")||"none"}`,`Allergies/other conditions: ${v("pfAll")||"none"}`,`Used cannabis before: ${rv("pfU")}`,`Pregnant or breastfeeding: ${rv("pfP")}`,`Planned visit: ${v("pfVisit")||"-"}`,"","Confirmed: 20 or older; information is true; understands the practitioner decides; agrees to details being used to arrange the prescription.",`Signed: ${v("pfSign")}`].join("\n")}
+function show(){S.forEach(x=>x.hidden=+x.dataset.s!==st);P.forEach((x,i)=>{x.className=i+1<st?"done":i+1===st?"on":""});$("pfBack").hidden=st===1;$("pfNext").hidden=st===3;$("pfWA").hidden=$("pfLN").hidden=st!==3;if(st===3){$("pfSum").textContent=text().split("\n\nConfirmed")[0];$("pfWA").href="https://wa.me/66936673259?text="+encodeURIComponent(text())}err("")}
+$("pfNext").addEventListener("click",()=>{const m=check();if(m)return err(m);st++;show();$("pf").scrollIntoView({behavior:"smooth"})});
+$("pfBack").addEventListener("click",()=>{st--;show()});
+$("pfWA").addEventListener("click",e=>{const m=check();if(m){e.preventDefault();err(m)}else $("pfWA").href="https://wa.me/66936673259?text="+encodeURIComponent(text())});
+$("pfLN").addEventListener("click",async()=>{const m=check();if(m)return err(m);try{await navigator.clipboard.writeText(text());toast(t("pfCopied","Form copied. Paste it into our LINE chat."))}catch(e){toast(t("copyFail","Couldn't copy. Please send your order on WhatsApp."))}window.open("https://line.me/ti/p/Pv8hV-YPYu","_blank","noopener")});
+document.querySelectorAll('input[name=pfL]').forEach(x=>x.addEventListener("change",()=>$("pfLenW").hidden=rv("pfL")!=="Less than 3 months"));
+document.querySelectorAll('input[name=pfP]').forEach(x=>x.addEventListener("change",()=>$("pfPregW").hidden=rv("pfP")!=="Yes"));
+["pfVisit","pfSign"].forEach(i=>$(i).addEventListener("input",()=>{$("pfSum").textContent=text().split("\n\nConfirmed")[0];$("pfWA").href="https://wa.me/66936673259?text="+encodeURIComponent(text())}));
+$("pfGo").addEventListener("click",()=>$("pf").scrollIntoView({behavior:"smooth"}));
+$("pfDob").max=new Date().toISOString().slice(0,10);
+$("pf").addEventListener("change",()=>err(""));
+show()})();
+cartUI();
+function show(boxId,dotsId,L){
+ const box=$(boxId),dots=$(dotsId);
+ box.innerHTML=L.map((x,i)=>x[0]=="i"?`<img src="media/${x[1]}.webp" alt="${x[2]}" ${i?'loading="lazy"':""}>`:`<video muted playsinline loop preload="none" poster="media/v${x[1]}-poster.webp" data-src="media/v${x[1]}.mp4" aria-hidden="true"></video>`).join("");
+ dots.innerHTML=L.map((x,i)=>`<button type="button" aria-label="Slide ${i+1}"></button>`).join("");
+ const S=[...box.children],D=[...dots.children];let cur=-1,tm,vis=true;
+ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function go(n){if(cur>=0){S[cur].classList.remove("on");D[cur].removeAttribute("aria-current");if(S[cur].tagName=="VIDEO")S[cur].pause()}
+  cur=(n+S.length)%S.length;const el=S[cur];el.classList.add("on");D[cur].setAttribute("aria-current","true");
+  clearTimeout(tm);if(!vis||document.hidden)return;
+  if(el.tagName=="VIDEO"){if(!el.src)el.src=el.dataset.src;el.currentTime=0;el.play().catch(()=>{})}
+  if(!still)tm=setTimeout(()=>go(cur+1),el.tagName=="VIDEO"?9000:5000)}
+ dots.addEventListener("click",e=>{const i=D.indexOf(e.target);if(i>=0)go(i)});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(tm);S[cur]?.pause?.()}else go(cur)});
+ if("IntersectionObserver" in window){vis=false;new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v!==vis){vis=v;if(v)go(cur<0?0:cur);else{clearTimeout(tm);S[cur]?.pause?.()}}}).observe(box)}
+ go(0)}
+show("slides","sdots",[["v",30],["i","sunset-signs","Sunset over Bang Po Beach from The Loud Lounge"],["v",45],["i","cup-sign","Coffee to go by our Loud Lounge signs"],["i","iced-trio","Iced drinks on the beach"],["v",35],["i","feet","Relaxing on Bang Po Beach"],["i","lounge","Inside The Loud Lounge"],["v",12],["i","drinks-bar","Drinks at the bar"],["v",24],["i","gl1","Handmade glass tip set"],["v",31],["i","kayak2","Kayaking at sunset"],["v",1],["i","prerolls","Pre-rolls, made in house"],["v",27],["i","drinks-sea","Drinks by the sea"],["v",41],["i","coffee-tray","Coffee on the beach"],["v",16],["i","beach","Bang Po Beach"]]);
+show("kslides","kdots",[["v",31],["v",37],["v",28],["v",30]]);
+$("gfil").addEventListener("click",e=>{const b=e.target.closest("button");if(b)filterGal(b.dataset.f)});
+let lbS=[],lbI=0;const lbShow=()=>{$("lbImg").src="media/"+lbS[lbI]+".webp";$("lbC").textContent=lbS.length>1?(lbI+1)+" / "+lbS.length:"";$("lbP").hidden=$("lbN").hidden=lbS.length<2};
+const lbGo=d=>{if(lbS.length<2)return;lbI=(lbI+d+lbS.length)%lbS.length;lbShow()};
+document.addEventListener("click",e=>{const b=e.target.closest("button.zoom,button.rthumb");if(!b)return;const lb=$("lb");const src=b.dataset.src;lbS=b.dataset.set?b.dataset.set.split(","):[];
+if(lbS.length){lbI=Math.max(0,lbS.indexOf(src.replace(/^media\/|\.webp$/g,"")));lbShow()}else{$("lbImg").src=src;$("lbC").textContent="";$("lbP").hidden=$("lbN").hidden=true}
+$("lbImg").alt=b.getAttribute("aria-label");lb.showModal()});
+$("lbP").addEventListener("click",()=>lbGo(-1));$("lbN").addEventListener("click",()=>lbGo(1));
+$("lb").addEventListener("keydown",e=>{if(e.key=="ArrowLeft")lbGo(-1);if(e.key=="ArrowRight")lbGo(1)});
+let lbX0=null;$("lb").addEventListener("touchstart",e=>{lbX0=e.touches[0].clientX},{passive:true});$("lb").addEventListener("touchend",e=>{if(lbX0===null)return;const dx=e.changedTouches[0].clientX-lbX0;if(Math.abs(dx)>40)lbGo(dx<0?1:-1);lbX0=null});
+$("lbX").addEventListener("click",()=>$("lb").close());
+$("lb").addEventListener("click",e=>{if(e.target.id=="lb")$("lb").close()});
+document.addEventListener("play",e=>{document.querySelectorAll("#gal video").forEach(v=>{if(v!==e.target)v.pause()})},true);
+let ok=false,saved="en";
+try{ok=localStorage.getItem("ll-age")==="1";saved=localStorage.getItem("ll-lang")||"en"}catch(e){}
+applyLang(["th","de","fr","ru"].includes(saved)?saved:"en");
+route();
+if(!ok){$("gate").hidden=false;$("gYes").focus()}
+$("gYes").addEventListener("click",()=>{$("gate").hidden=true;try{localStorage.setItem("ll-age","1")}catch(e){}});
+$("gNo").addEventListener("click",()=>{$("gMsg").hidden=false});
+}
+</script>
+</body>
+</html>

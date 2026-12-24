@@ -1,0 +1,82 @@
+{
+ "_about": "Which FlowAccount products feed each website item. Stock of several products is added together. Used by the live stock link once FlowAccount API access is set up.",
+ "Fruit Stand": [
+  73263391
+ ],
+ "Papaya Frosting": [
+  88266620
+ ],
+ "Animal Tsunami": [
+  88266596
+ ],
+ "Big Z": [
+  75706194
+ ],
+ "Cherry Milk": [
+  73263014
+ ],
+ "Rollinia": [
+  62672791,
+  77728513
+ ],
+ "Riptip Clear": [
+  79486956,
+  79486699,
+  79487051
+ ],
+ "Riptip Clear XXL": [
+  79486569,
+  79486464
+ ],
+ "Riptip Double Dose": [
+  79485756,
+  79486122,
+  79486238
+ ],
+ "Riptip Greens Keeper": [
+  79485504,
+  79485587
+ ],
+ "Riptip Honeysuckle": [
+  79488870,
+  79488605
+ ],
+ "Riptip Jet Black": [
+  79489187,
+  79489064,
+  79489114
+ ],
+ "Riptip Portland Grey": [
+  79487430
+ ],
+ "Riptip Rasta Gold": [
+  79487290
+ ],
+ "Jay Case": [
+  79486348
+ ],
+ "Pueblo Organic": [
+  87032416
+ ],
+ "Pueblo Blue": [
+  87032497
+ ],
+ "Killa Cold Mint": [
+  81680889
+ ],
+ "ZYN Slim Spearmint": [
+  81681216
+ ],
+ "VELO Icy Cherry": [
+  81681031
+ ],
+ "VELO Lime Flame": [
+  81681133
+ ],
+ "VELO Tropical Mango": [
+  86117029
+ ],
+ "VELO Mango Flame": [
+  86117005
+ ]
+}
