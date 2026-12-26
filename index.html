@@ -512,9 +512,8 @@ Koh Samui Thailand</h1>
   <div class="tabs" role="tablist">
    <button role="tab" id="tDrinks" aria-selected="true" aria-controls="pDrinks" data-t="tDrinks">Drinks</button>
    <button role="tab" id="tSn" aria-selected="false" aria-controls="pSn" data-t="tSn">Snacks</button>
-   <button role="tab" id="tCan" aria-selected="false" aria-controls="pCan" data-t="tCan">Cannabis</button>
    <button role="tab" id="tAcc" aria-selected="false" aria-controls="pAcc" data-t="tAcc">Accessories</button>
-   <button role="tab" id="tGl" aria-selected="false" aria-controls="pGl" data-t="tGl">Glass</button>
+   <button role="tab" id="tCan" aria-selected="false" aria-controls="pCan" data-t="tCan">Cannabis</button>
    <button role="tab" id="tNic" aria-selected="false" aria-controls="pNic" data-t="tNic">Nicotine</button>
   </div>
   <p class="stkNote" id="stkNote" hidden></p>
@@ -528,8 +527,7 @@ Koh Samui Thailand</h1>
    <div class="grid2" id="nicGrid"></div>
   </div>
   <div id="pSn" role="tabpanel" aria-labelledby="tSn" hidden><div class="grid2" id="snGrid"></div></div>
-  <div id="pAcc" role="tabpanel" aria-labelledby="tAcc" hidden><div class="grid2" id="accGrid"></div></div>
-  <div id="pGl" role="tabpanel" aria-labelledby="tGl" hidden><div class="grid2" id="glassGrid2"></div><p class="note" style="margin-top:14px"><a href="#glass" data-t="glMore">See the full glass shop</a></p></div>
+  <div id="pAcc" role="tabpanel" aria-labelledby="tAcc" hidden><div class="grid2" id="accGrid"></div><div class="grid2" id="glassGrid2" style="margin-top:22px"></div><p class="note" style="margin-top:14px"><a href="#glass" data-t="glMore">See the full glass shop</a></p></div>
   </div>
   <aside class="order">
    <h3 data-t="oH">Message us to order</h3>
@@ -875,7 +873,7 @@ function route(){
  $("nav").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false");
  window.scrollTo(0,0);
 }
-const tabs=[["tDrinks","pDrinks"],["tSn","pSn"],["tCan","pCan"],["tAcc","pAcc"],["tGl","pGl"],["tNic","pNic"]];
+const tabs=[["tDrinks","pDrinks"],["tSn","pSn"],["tAcc","pAcc"],["tCan","pCan"],["tNic","pNic"]];
 tabs.forEach(([b])=>$(b).addEventListener("click",()=>tabs.forEach(([x,p])=>{const on=x===b;$(x).setAttribute("aria-selected",on);$(p).hidden=!on})));
 $("menuBtn").addEventListener("click",()=>{const o=$("nav").classList.toggle("open");$("menuBtn").setAttribute("aria-expanded",o)});
 $("lEn").addEventListener("click",()=>applyLang("en"));
