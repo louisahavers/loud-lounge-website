@@ -515,7 +515,6 @@ Koh Samui Thailand</h1>
    <button role="tab" id="tCan" aria-selected="false" aria-controls="pCan" data-t="tCan">Cannabis</button>
    <button role="tab" id="tAcc" aria-selected="false" aria-controls="pAcc" data-t="tAcc">Accessories</button>
    <button role="tab" id="tGl" aria-selected="false" aria-controls="pGl" data-t="tGl">Glass</button>
-   <button role="tab" id="tMed" aria-selected="false" aria-controls="pMed" data-t="tMed">Infused drinks</button>
    <button role="tab" id="tNic" aria-selected="false" aria-controls="pNic" data-t="tNic">Nicotine</button>
   </div>
   <p class="stkNote" id="stkNote" hidden></p>
@@ -523,10 +522,6 @@ Koh Samui Thailand</h1>
   <div id="pCan" role="tabpanel" aria-labelledby="tCan" hidden>
    <div class="instore"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><p data-t="canNote">Prices and deals are available in store only. A valid prescription is required to buy cannabis, and stock changes often, so message us to check what's in today.</p></div>
    <div class="grid2" id="canGrid"></div>
-  </div>
-  <div id="pMed" role="tabpanel" aria-labelledby="tMed" hidden>
-   <div class="instore"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><p data-t="medNote">Infused drinks contain cannabis and are served in store only, to guests aged 20+ with a prescription. Prices in store.</p></div>
-   <div class="grid2" id="medGrid"></div>
   </div>
   <div id="pNic" role="tabpanel" aria-labelledby="tNic" hidden>
    <div class="instore"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><p data-t="nicNote">Nicotine products are sold in store only, to adults aged 20 and over. Nicotine is addictive.</p></div>
@@ -797,9 +792,7 @@ const D=[
 const C=[
 {k:"hFresh",en:"Fresh drop",s:[["Fruit Stand","Hybrid","THC 24% · CBD 2%","Thin Mint GSC × Original Z"],["Papaya Frosting","Hybrid","THC 22% · CBD 2%","Papayamosa × Banana Frosting"],["Animal Tsunami","Hybrid","THC 24% · CBD 2%","Animal Cookies × Caramel Tsunami"],["Big Z","Hybrid","THC 24% · CBD 3%","Original Z × Zangria"]]},
 {k:"hFlower",en:"Flower",s:[["Strawberry Haze","Sativa","THC 24% · CBD 2%","Haze × Strawberry Guava"],["Tricho Jordan","Indica","THC 22% · CBD 2%","Chimera #2 × Chimera #3"],["Flying Hawaiian","Hybrid","THC 25% · CBD 2%","Truffaloha #1 × Chimera #3"],["Garlic Fusion","Hybrid","THC 24% · CBD 2%","Terple #17 × Garlic Sherbet"],["Cherry Milk","Hybrid","THC 24% · CBD 2%","Cherry Pie × Cereal Milk"],["Rollinia","Sativa","THC 24% · CBD 2%","Wifi Mints × Rollinia"]]},
-{k:"hHash",en:"Hash",s:[["Strawberry Gas","WPFF 90u","La Kalada","Leeroy OG × Strawberry Jack",1],["Orange Groovy × Tropicanna","WPFF 90u","La Kalada · 2nd place, 2026 Bangkok Full Moon Sesh","",1],["KD Mango Bukake","Sativa","","KD Mango × Bukake"],["Berry Banger","Hybrid","","Blueberry Muffin × Headbanger"],["Tropicali","Hybrid","","Tropicana Cookies × Runtz"]]},
-{k:"hPre",en:"Pre-rolls",s:[["Strawberry Haze","Sativa","0.7g pure flower",""]],note:["inHouse","Made in house"]},
-{k:"hEd",en:"Edibles",s:[["Mega Dose Syrup","Gemini","250mg hash rosin",""],["Fudge Brownie","Gemini","Hash rosin","",1],["Rosin Syrup","Gemini","100mg hash rosin",""],["Nerd Clusters","Gemini","Hash rosin","",1]]}
+{k:"hPre",en:"Pre-rolls",s:[["Strawberry Haze","Sativa","0.7g pure flower",""],["Honey Banana","Pure flower","",""]],note:["inHouse","Made in house"]},
 ];
 const M=[
 {k:"hMed",en:"Medicated shakes",s:[["Chocolate"],["Oreo"],["Peanut butter"],["Biscoff"]],note:["medShNote","35mg dose of hash rosin. Extra doses available in store."]},
@@ -845,7 +838,6 @@ function render(){
   $("accGrid").innerHTML=phB(A);$("snGrid").innerHTML=phB(SN);
  $("nicGrid").innerHTML=N.map(b=>`<div class="board"><h3>${t(b.k,b.en)}</h3><div class="bd"><ul class="items">${b.items.map(i=>`<li><span>${esc(i[0])}<small>${esc(i[1])} ${stk(i[0])&&stk(i[0]).q>0?stkTag(i[0]):""}</small></span>${i[2]&&!(stk(i[0])&&stk(i[0]).q<=0)?`<span class="pr">${i[2]}</span>`:soldTag()}</li>`).join("")}</ul>${b.note?`<p class="note">${t(b.note[0],b.note[1])}</p>`:""}</div></div>`).join("");
  $("canGrid").innerHTML=C.map(b=>`<div class="board"><h3>${t(b.k,b.en)}</h3><div class="bd">${b.s.map(s=>`<div class="strain"><div><span class="meta">${esc(s[1])}${s[2]?` · ${esc(s[2])}`:""}</span><b>${esc(s[0])}</b>${s[3]?`<small>${esc(s[3])}</small>`:""}${!s[4]&&stk(s[0])&&stk(s[0]).q>0?stkTag(s[0]):""}</div>${s[4]||(stk(s[0])&&stk(s[0]).q<=0)?soldTag():""}</div>`).join("")}${b.note?`<p class="note">${t(b.note[0],b.note[1])}</p>`:""}</div></div>`).join("");
- $("medGrid").innerHTML=M.map(b=>`<div class="board"><h3>${t(b.k,b.en)}</h3><div class="bd"><ul class="items">${b.s.map(s=>`<li><span>${esc(s[0])}</span></li>`).join("")}</ul><p class="note">${t(b.note[0],b.note[1])}</p></div></div>`).join("");
  $("glassGrid").innerHTML=G.map(b=>`<div class="board gl"><h3>${t(b.k,b.en)}</h3><div class="bd"><div class="hcHead"><span></span><span>${t("pc1","1 pc")}</span><span>${t("pc3","3 pcs")}</span></div><ul class="items hc">${b.items.map(i=>`<li><span class="nmw">${i[4]?`<button type="button" class="rthumb" data-src="media/${i[4]}.webp" data-set="${i[5]||""}" aria-label="${esc(i[0])}"><img src="media/rt${i[4].slice(2)}.webp" alt="" loading="lazy" width="56" height="56"></button>`:""}<span><span class="k">${esc(i[1])} ${stk(i[0])?stkTag(i[0]):""}</span>${esc(i[0].replace(/^Riptip /,""))}</span></span><span class="pr">${i[2]?addBtn(i[0],"1 pc",i[2],stk(i[0])&&stk(i[0]).q<1):""}</span><span class="pr">${i[3]?addBtn(i[0],"3 pcs",i[3],stk(i[0])&&stk(i[0]).q<3):""}</span></li>`).join("")}</ul>${b.deal?`<div class="deal"><span class="t">${t("deal","3 random tips + Jay Case")}</span>${addBtn("3 random tips + Jay Case deal","",b.deal,stk("Jay Case")&&stk("Jay Case").q<1)}</div>`:""}</div></div>`).join("");$("glassGrid2").innerHTML=$("glassGrid").innerHTML;
  const cap={sunD:["gSunD","Sunset drinks"],chill:["gChill","Chill spot on the beach"],sail:["gSail","Sailing past Bang Po"],pre:["gPreV","Pre-rolls"],fire:["gFire","Beach bonfire"],kayP:["gKayP","Paddling out at sunset"],rosin:["gRosin","Live rosin"],bar:["gBarV","At the bar"],kayM:["gKayM","Sunrise kayak on Bang Po"],clear:["gClear","Clear water at Bang Po"],view:["gView","The view from the lounge"],morn:["gMorn","Morning on Bang Po"],boat:["gBoat","Longtail boat"],buff:["gBuff","Buffalo on Bang Po Beach"],kayV:["gKayV","Kayaking at sunset"],swim:["gSwim","Swimming off the beach"],beach:["gBeachV","Bang Po Beach"],sun:["gSun","Sunset on Bang Po"],bud:["gBud","Thai flower"],burn:["gBurn","Glass tip and joint"],tipB:["gTipB","Glass pendants"],glassV:["gGlassV","Local glass"]};
  const I=[["p","palm","beach","gPalm","Our palm tree at sunset"],["v",30,"beach","view"],["p","gl1","glass","gKit","Handmade glass tip set"],["p","sunset-signs","beach","gSunS","Sunset from the lounge"],["p","gl2","glass","gKit","Handmade glass tip set"],["v",45,"drinks","sunD"],["p","iced-trio","drinks","gTrio","Iced matcha, mocha and Thai tea"],["p","gl3","glass","gKit","Handmade glass tip set"],
@@ -883,7 +875,7 @@ function route(){
  $("nav").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false");
  window.scrollTo(0,0);
 }
-const tabs=[["tDrinks","pDrinks"],["tSn","pSn"],["tCan","pCan"],["tAcc","pAcc"],["tGl","pGl"],["tMed","pMed"],["tNic","pNic"]];
+const tabs=[["tDrinks","pDrinks"],["tSn","pSn"],["tCan","pCan"],["tAcc","pAcc"],["tGl","pGl"],["tNic","pNic"]];
 tabs.forEach(([b])=>$(b).addEventListener("click",()=>tabs.forEach(([x,p])=>{const on=x===b;$(x).setAttribute("aria-selected",on);$(p).hidden=!on})));
 $("menuBtn").addEventListener("click",()=>{const o=$("nav").classList.toggle("open");$("menuBtn").setAttribute("aria-expanded",o)});
 $("lEn").addEventListener("click",()=>applyLang("en"));
