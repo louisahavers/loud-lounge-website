@@ -723,9 +723,9 @@ Koh Samui Thailand</h1>
     <ul class="bl" id="bList"></ul>
     <div class="btot"><span data-t="bTot">Total</span><span id="bTotal"></span></div>
     <div class="two"><label><span data-t="bName">Your name</span><input id="bN" autocomplete="name"></label><label><span data-t="bWhen">Time</span><input id="bT" placeholder="Now"></label></div>
-    <label><span data-t="bHow">Pick up or delivery</span><select id="bW"><option value="Pick up at the bar" data-t="bW1">Pick up at the bar</option><option value="Delivery" data-t="bW3">Delivery</option><option value="Grab delivery" data-t="bW4">Delivery with Grab (you book the driver)</option></select></label>
+    <label><span data-t="bHow">Pick up or delivery</span><select id="bW"><option value="Pick up at the bar" data-t="bW1">Pick up at the bar</option><option value="Grab delivery" data-t="bW4">Delivery with Grab (you book the driver)</option></select></label>
     <p class="dnote" id="bKy" hidden data-t="bKy">Kayak rental is pick up at the lounge only, so delivery isn't available for this order.</p>
-    <div class="dwrap" id="bDel" hidden><label><span data-t="bAd">Delivery address</span><input id="bAd" autocomplete="street-address" data-ph="bAdH" placeholder="Hotel, villa or address and room number"></label><p class="dnote" data-t="bDelN">Delivery is for drinks and glass only. We'll confirm the time and any delivery fee when we reply. You can also send us your location on WhatsApp.</p></div>
+    
     <div class="dwrap grab" id="bGrab" hidden>
      <p class="gh" data-t="gr0">How Grab delivery works</p>
      <ol>
@@ -918,13 +918,13 @@ function cartUI(){
  const c=cart.reduce((a,x)=>a+x.q,0),tot=cart.reduce((a,x)=>a+x.q*x.p,0);
  $("bBar").hidden=!c;$("bCount").textContent=c;$("bSum").textContent=baht(tot);$("bTotal").textContent=baht(tot);
  $("bList").innerHTML=cart.map((x,i)=>`<li><span>${esc(x.n)}${x.o?`<small>${esc(x.o)}</small>`:""}</span><span class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="${esc(t("less","One less"))}">−</button>${x.q}<button type="button" data-i="${i}" data-d="1" aria-label="${esc(t("more","One more"))}">+</button></span><span>${baht(x.q*x.p)}</span></li>`).join("");
- const ky=cart.some(x=>x.n==="Kayak rental"),dl=$("bW").querySelector('option[value="Delivery"]');
- dl.disabled=ky;$("bKy").hidden=!ky;if(ky&&$("bW").value==="Delivery"){$("bW").value="Pick up at the bar";$("bDel").hidden=true}
+ const ky=cart.some(x=>x.n==="Kayak rental"),dl=$("bW").querySelector('option[value="Grab delivery"]');
+ dl.disabled=ky;$("bKy").hidden=!ky;if(ky&&$("bW").value==="Grab delivery"){$("bW").value="Pick up at the bar";$("bGrab").hidden=true}
  $("bWA").href="https://wa.me/66936673259?text="+encodeURIComponent(msg());
 }
 function msg(){
  const tot=cart.reduce((a,x)=>a+x.q*x.p,0);
- return ["Hi Loud Lounge! Order from the website:",...cart.map(x=>`${x.q} × ${x.n}${x.o?" ("+x.o+")":""} – ${baht(x.q*x.p)}`),`Total: ${baht(tot)}`,"",`Name: ${$("bN").value||"-"}`,`Time: ${$("bT").value||"Now"}`,`${$("bW").value==="Grab delivery"?"Delivery with Grab – I will book the Grab driver":$("bW").value}`].concat($("bW").value==="Delivery"?[`Address: ${$("bAd").value||"I will send my location"}`]:[]).concat($("bNo").value?[`Note: ${$("bNo").value}`]:[]).join("\n");
+ return ["Hi Loud Lounge! Order from the website:",...cart.map(x=>`${x.q} × ${x.n}${x.o?" ("+x.o+")":""} – ${baht(x.q*x.p)}`),`Total: ${baht(tot)}`,"",`Name: ${$("bN").value||"-"}`,`Time: ${$("bT").value||"Now"}`,`${$("bW").value==="Grab delivery"?"Delivery with Grab – I will book the Grab driver":$("bW").value}`].concat($("bNo").value?[`Note: ${$("bNo").value}`]:[]).join("\n");
 }
 document.addEventListener("click",e=>{
  const b=e.target.closest(".add");if(!b||b.disabled)return;
@@ -933,8 +933,8 @@ document.addEventListener("click",e=>{
  b.classList.remove("ping");void b.offsetWidth;b.classList.add("ping");
 });
 $("bList").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const x=cart[+b.dataset.i];x.q+=+b.dataset.d;if(x.q<1)cart.splice(+b.dataset.i,1);save();cartUI();if(!cart.length)$("bDlg").close()});
-["bN","bT","bW","bNo","bAd"].forEach(i=>$(i).addEventListener("input",cartUI));
-$("bW").addEventListener("change",()=>{$("bDel").hidden=$("bW").value!=="Delivery";$("bGrab").hidden=$("bW").value!=="Grab delivery";cartUI()});
+["bN","bT","bW","bNo"].forEach(i=>$(i).addEventListener("input",cartUI));
+$("bW").addEventListener("change",()=>{$("bGrab").hidden=$("bW").value!=="Grab delivery";cartUI()});
 $("bBar").addEventListener("click",()=>{cartUI();$("bDlg").showModal()});
 $("bX").addEventListener("click",()=>$("bDlg").close());
 $("bDlg").addEventListener("click",e=>{if(e.target===$("bDlg"))$("bDlg").close()});
