@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-24T19:30+07:00",
- "source": "FlowAccount test snapshot",
+ "updated": "2027-01-02T03:35+07:00",
+ "source": "FlowAccount stock check",
  "items": {
   "Fruit Stand": {
-   "q": 23.5,
+   "q": 5.33,
    "u": "g"
   },
   "Papaya Frosting": {
-   "q": 8.74,
+   "q": 0,
    "u": "g"
   },
   "Animal Tsunami": {
-   "q": 37,
+   "q": 29.54,
    "u": "g"
   },
   "Big Z": {
-   "q": 21,
+   "q": 0,
    "u": "g"
   },
   "Cherry Milk": {
-   "q": 29.5,
+   "q": 25.5,
    "u": "g"
   },
   "Rollinia": {
-   "q": 30.1,
+   "q": 20.69,
    "u": "g"
   },
   "Riptip Clear": {
@@ -51,7 +51,7 @@
    "u": "pcs"
   },
   "Riptip Rasta Gold": {
-   "q": 1,
+   "q": 0,
    "u": "pcs"
   },
   "Jay Case": {
@@ -59,19 +59,19 @@
    "u": "pcs"
   },
   "Pueblo Organic": {
-   "q": 17,
+   "q": 16,
    "u": "pcs"
   },
   "Pueblo Blue": {
-   "q": 15,
+   "q": 13,
    "u": "pcs"
   },
   "Killa Cold Mint": {
-   "q": 5,
+   "q": 4,
    "u": "pcs"
   },
   "ZYN Slim Spearmint": {
-   "q": 4,
+   "q": 3,
    "u": "pcs"
   },
   "VELO Icy Cherry": {
@@ -83,23 +83,27 @@
    "u": "pcs"
   },
   "VELO Tropical Mango": {
-   "q": 8,
+   "q": 5,
    "u": "pcs"
   },
   "VELO Mango Flame": {
-   "q": 7,
+   "q": 5,
    "u": "pcs"
   },
   "Strawberry Haze": {
-   "q": 42.3,
+   "q": 6.7,
    "u": "g"
   },
   "Honey Banana": {
-   "q": 30,
+   "q": 13.96,
    "u": "g"
   },
   "Pre-roll Honey Banana": {
-   "q": 36,
+   "q": 25,
+   "u": "pcs"
+  },
+  "Riptip Jet Black": {
+   "q": 0,
    "u": "pcs"
   }
  }
